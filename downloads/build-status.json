@@ -1,7 +1,7 @@
 {
-  "outcome": "success",
-  "source_commit": "9f3a12caa11861be0f1d6fcb8704f987a2417286",
-  "version": "0.7.9",
-  "build_number": "125",
-  "run_url": "https://github.com/NEO-82/Mac-photoselecter/actions/runs/45968635138"
+  "outcome": "failure",
+  "source_commit": "b8ffd43c9f494f11e2f028582bf2264ce9f68f3b",
+  "version": "0.7.10",
+  "build_number": "126",
+  "run_url": "https://github.com/NEO-82/Mac-photoselecter/actions/runs/47729156745"
 }
