@@ -1676,7 +1676,7 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
                 self.tree.refresh()
                 if let folder = self.currentFolder, TagStore.key(folder) == TagStore.key(destination), let lease = self.lease {
                     // Read the new list without suspending or emptying decoded caches.
-                    let token = self.generation, showHidden = self.tree.showHidden
+                    let token = self.generation, sortToken = self.sortGeneration, showHidden = self.tree.showHidden
                     let customFolder = self.customFolder
                     DispatchQueue.global(qos: .utility).async {
                         let result = Result {
@@ -1694,7 +1694,11 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
                             guard self.generation == token else { return }
                             if case .success(let (entries, names)) = result {
                                 self.allEntries = entries
-                                if let restored = try? names.get() { self.customNames = restored }
+                                if self.sortGeneration == sortToken, let restored = try? names.get() { self.customNames = restored }
+                                else if let existing = self.customNames {
+                                    self.customNames = CustomPhotoOrder.merge(existing, with: CustomPhotoOrder.names(entries))
+                                    self.persistCustomOrder()
+                                }
                                 if case .failure(let error) = names { self.customSortError(error) }
                                 self.applyCurrentSort(restoreScroll: self.grid.enclosingScrollView?.contentView.bounds.origin)
                             }
@@ -1717,8 +1721,14 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         guard let currentFolder else { return nil }
         return (IndexPath(item: entries.count, section: 0), currentFolder)
     }
-    private func isOrderDrag(_ draggingInfo: NSDraggingInfo) -> Bool {
-        (draggingInfo.draggingSource as? PhotoOrderDragSource) === grid.orderDragSource
+    func isOrderDrop(at windowPoint: NSPoint, source: Any?) -> Bool {
+        guard (source as? PhotoOrderDragSource) === grid.orderDragSource else { return false }
+        let point = grid.convert(windowPoint, from: nil)
+        guard grid.visibleRect.contains(point) else { return false }
+        if let path = grid.indexPathForItem(at: point) {
+            return grid.photoPaths.contains(path)
+        }
+        return true
     }
 
     private func activeOrderDrag() -> Set<String>? {
@@ -1752,8 +1762,7 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
                         proposedIndexPath proposedDropIndexPath: AutoreleasingUnsafeMutablePointer<NSIndexPath>,
                         dropOperation proposedDropOperation: UnsafeMutablePointer<NSCollectionView.DropOperation>) -> NSDragOperation {
         grid.copyDropOutline = false
-        let copyTarget = gridDropTarget(draggingInfo)
-        if isOrderDrag(draggingInfo), copyTarget.map({ $0.0.item == entries.count }) ?? true {
+        if isOrderDrop(at: draggingInfo.draggingLocation, source: draggingInfo.draggingSource) {
             guard activeOrderDrag() != nil, let insertion = grid.orderInsertion(at: draggingInfo.draggingLocation) else {
                 grid.clearOrderDrop(); return []
             }
@@ -1763,7 +1772,7 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
             return .move
         }
         grid.clearOrderDrop()
-        guard let (path, target) = copyTarget else { return [] }
+        guard let (path, target) = gridDropTarget(draggingInfo) else { return [] }
         grid.copyDropOutline = path.item == entries.count
         proposedDropIndexPath.pointee = path as NSIndexPath
         proposedDropOperation.pointee = path.item < entries.count ? .on : .before
@@ -1775,14 +1784,13 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
                         indexPath: IndexPath, dropOperation: NSCollectionView.DropOperation) -> Bool {
         grid.copyDropOutline = false
         grid.clearOrderDrop()
-        let copyTarget = gridDropTarget(draggingInfo)
-        if isOrderDrag(draggingInfo), copyTarget.map({ $0.0.item == entries.count }) ?? true {
+        if isOrderDrop(at: draggingInfo.draggingLocation, source: draggingInfo.draggingSource) {
             guard let moving = activeOrderDrag(), let insertion = grid.orderInsertion(at: draggingInfo.draggingLocation),
                   entries.indices.contains(insertion.path.item) else { return false }
             let anchor = entries[insertion.path.item].url.lastPathComponent
             return reorderPhotos(moving, relativeTo: anchor, after: insertion.after)
         }
-        guard let (_, target) = copyTarget else { return false }
+        guard let (_, target) = gridDropTarget(draggingInfo) else { return false }
         return beginCopy(FileClipboard.read(draggingInfo.draggingPasteboard), to: target)
     }
     private func reportActionError(_ message: String, target: URL) {

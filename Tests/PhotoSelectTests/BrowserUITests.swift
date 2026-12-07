@@ -699,6 +699,7 @@ final class BrowserUITests: XCTestCase {
         _ = NSApplication.shared
         let root = try folder(), other = try folder(), metadata = try folder()
         let names = ["A.ARW", "B.ARW", "C.ARW", "D.ARW", "E.ARW"]
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("Destination"), withIntermediateDirectories: false)
         let data = jpegData()
         let jpeg = try XCTUnwrap(CGImageSourceCreateWithData(data as CFData, nil))
         let image = try XCTUnwrap(CGImageSourceCreateImageAtIndex(jpeg, 0, nil))
@@ -736,6 +737,18 @@ final class BrowserUITests: XCTestCase {
         waitUntil("folder loaded") { custom.isEnabled && preview.filename.stringValue == "A.ARW" }
         capture.performClick(nil)
         waitUntil("EXIF order applied") { capture.state == .on && !browser.sorting }
+        grid.layoutSubtreeIfNeeded()
+        let layout = try XCTUnwrap(grid.collectionViewLayout)
+        func location(_ item: Int) throws -> NSPoint {
+            let frame = try XCTUnwrap(layout.layoutAttributesForItem(at: IndexPath(item: item, section: 0))).frame
+            return grid.convert(NSPoint(x: frame.midX, y: frame.midY), to: nil)
+        }
+        let photoPoint = try location(1)
+        XCTAssertTrue(browser.isOrderDrop(at: photoPoint, source: grid.orderDragSource))
+        XCTAssertFalse(browser.isOrderDrop(at: try location(0), source: grid.orderDragSource))
+        XCTAssertFalse(browser.isOrderDrop(at: photoPoint, source: CopyDragSource.shared))
+        XCTAssertFalse(browser.isOrderDrop(at: photoPoint, source: nil))
+        XCTAssertEqual(grid.orderInsertion(at: photoPoint)?.path.item, 1)
         let before = browser.selectedPhotoIDs
         XCTAssertTrue(browser.reorderPhotos(["D.ARW"], relativeTo: "B.ARW", after: false))
         XCTAssertEqual(custom.state, .on)
