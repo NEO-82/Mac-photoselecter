@@ -460,6 +460,11 @@ final class FilesystemRenameTests: XCTestCase {
             for name in ["A.ARW", "B.JPG"] { XCTAssertEqual(try Data(contentsOf: root.appendingPathComponent(name)), Data(name.utf8)) }
             XCTAssertEqual(result.taggedPaths, [TagStore.key(root.appendingPathComponent("A.ARW"))])
             XCTAssertTrue(try engine.pending(in: root).isEmpty)
+            let customFolder = try XCTUnwrap(CustomSortFolder.read(root))
+            let customStore = CustomSortStore(directory: metadata.appendingPathComponent("order"))
+            XCTAssertEqual(try customStore.restore(customFolder, entries: BrowserEntry.read(root, showHidden: true),
+                                                   includesHidden: true, update: true), ["B.JPG", "A.ARW"])
+            receipt["customOrderPreservedAfterReconnect"] = true
             receipt["recoveredAfterReconnect"] = true
             receipt["originalNamesBytesAndTagsPreserved"] = true
             try JSONSerialization.data(withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys]).write(to: receiptURL)
@@ -496,6 +501,17 @@ final class FilesystemRenameTests: XCTestCase {
         let tags = TagStore(fileURL: metadata.appendingPathComponent("tags.json"))
         for name in ["A.ARW", "B.JPG"] { try Data(name.utf8).write(to: root.appendingPathComponent(name)) }
         tag(root.appendingPathComponent("A.ARW"), tags)
+        if externalRecovery {
+            let customFolder = try XCTUnwrap(CustomSortFolder.read(root))
+            let customStore = CustomSortStore(directory: metadata.appendingPathComponent("order"))
+            let saved = expectation(description: "save order before disk reconnect")
+            customStore.save(["B.JPG", "A.ARW"], entries: try BrowserEntry.read(root, showHidden: true),
+                             folder: customFolder, lease: FolderLease(root)) { error in
+                XCTAssertNil(error); saved.fulfill()
+            }
+            wait(for: [saved], timeout: 10)
+        }
+
         var failed = false
         let broken = BatchRenameEngine(journalDirectory: metadata.appendingPathComponent("journals"), move: { source, destination in
             if destination.lastPathComponent == "Wedding_002.JPG" { failed = true; throw POSIXError(.EIO) }

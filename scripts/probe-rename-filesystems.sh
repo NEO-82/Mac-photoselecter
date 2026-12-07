@@ -47,14 +47,26 @@ detach_owned_image() {
         hdiutil detach -force "$device"
     fi
 }
+is_image_mounted() {
+    local target_device base_device
+    target_device="$(stat -f %d "$1")" || return 1
+    base_device="$(stat -f %d "$base")" || return 1
+    [[ "$target_device" != "$base_device" ]]
+}
 ensure_image_mounted() {
     local path="$1" target="$2"
-    if [[ "$(stat -f %d "$target")" == "$(stat -f %d "$base")" ]]; then
+    if ! is_image_mounted "$target"; then
         echo "Test volume at $target was disconnected, reattaching the disposable image"
         detach_owned_image "$path"
+        mkdir -p "$target"
         attach_image "$path" "$target"
     fi
-    [[ "$(stat -f %d "$target")" != "$(stat -f %d "$base")" ]]
+    is_image_mounted "$target"
+}
+run_copy_tests() {
+    PHOTOSELECT_COPY_TEST_VOLUME="$1" PHOTOSELECT_COPY_TEST_SECOND_EXFAT_VOLUME="$2" \
+        xcrun swift test --jobs 2 --parallel --num-workers 1 --filter FileCopyTests \
+        --xunit-output "$3"
 }
 cleanup() {
     local owned
@@ -92,19 +104,34 @@ cases = list(ET.parse(sys.argv[1]).getroot().iter('testcase'))
 assert len(cases) == 13, len(cases)
 assert not any(c.find(t) is not None for c in cases for t in ('failure', 'error', 'skipped'))
 PYTEST
+    copy_image="$image"
+    copy_mount="$mount_path"
     peer_mount=""
     if [[ "$fs" == ExFAT ]]; then
+        # Use fresh volumes for the copy suite. The large rename fixtures and
+        # pending recovery receipt stay on the original disposable image.
+        detach_owned_image "$image"
+        copy_image="$base/ExFAT-copy.sparseimage"
+        copy_mount="$base/mount-ExFAT-copy"
         peer_image="$base/ExFAT-peer.sparseimage"
         peer_mount="$base/mount-ExFAT-peer"
-        mkdir "$peer_mount"
+        mkdir "$copy_mount" "$peer_mount"
+        hdiutil create -size 2g -type SPARSE -layout GPTSPUD -fs ExFAT -volname "CopyMain" "$copy_image"
+        attach_image "$copy_image" "$copy_mount"
         hdiutil create -size 2g -type SPARSE -layout GPTSPUD -fs ExFAT -volname "CopyPeer" "$peer_image"
         attach_image "$peer_image" "$peer_mount"
     fi
-    ensure_image_mounted "$image" "$mount_path"
+    ensure_image_mounted "$copy_image" "$copy_mount"
     if [[ -n "$peer_mount" ]]; then ensure_image_mounted "$peer_image" "$peer_mount"; fi
-    PHOTOSELECT_COPY_TEST_VOLUME="$mount_path" PHOTOSELECT_COPY_TEST_SECOND_EXFAT_VOLUME="$peer_mount" \
-        xcrun swift test --jobs 2 --parallel --num-workers 1 --filter FileCopyTests \
-        --xunit-output ".build/filecopy-$label-results.xml"
+    if ! run_copy_tests "$copy_mount" "$peer_mount" ".build/filecopy-$label-results.xml"; then
+        if is_image_mounted "$copy_mount" && { [[ -z "$peer_mount" ]] || is_image_mounted "$peer_mount"; }; then exit 1; fi
+        echo "A disposable copy volume disconnected during the test suite; retrying all copy checks"
+        ensure_image_mounted "$copy_image" "$copy_mount"
+        if [[ -n "$peer_mount" ]]; then ensure_image_mounted "$peer_image" "$peer_mount"; fi
+        run_copy_tests "$copy_mount" "$peer_mount" ".build/filecopy-$label-results.xml"
+    fi
+    is_image_mounted "$copy_mount"
+    if [[ -n "$peer_mount" ]]; then is_image_mounted "$peer_mount"; fi
     python3 - ".build/filecopy-$label-results.xml" <<'PYCOPY'
 import sys, xml.etree.ElementTree as ET
 cases = list(ET.parse(sys.argv[1]).getroot().iter('testcase'))
@@ -117,6 +144,7 @@ PYCOPY
     if [[ "$fs" == ExFAT ]]; then
         echo 'Verified photo and folder copies from APFS to ExFAT, ExFAT to APFS, and between distinct ExFAT images.'
         detach_owned_image "$peer_image"
+        detach_owned_image "$copy_image"
     fi
     recovery="$PWD/.build/filesystem-recovery-$label.json"
     if [[ -f "$recovery" ]]; then
@@ -129,6 +157,7 @@ PYCOPY
 import json, sys, xml.etree.ElementTree as ET
 report = json.load(open(sys.argv[1]))
 assert report['recoveredAfterReconnect'] and report['originalNamesBytesAndTagsPreserved']
+assert report['customOrderPreservedAfterReconnect']
 cases = list(ET.parse(sys.argv[2]).getroot().iter('testcase'))
 assert len(cases) == 1
 assert not any(c.find(t) is not None for c in cases for t in ('failure', 'error', 'skipped'))
