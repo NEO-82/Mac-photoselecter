@@ -174,7 +174,9 @@ final class BrowserUITests: XCTestCase {
         _ = NSApplication.shared
         let root = try folder(), data = jpegData()
         for index in 0..<3005 { try data.write(to: root.appendingPathComponent(String(format: "%04d.jpg", index))) }
-        let browser = BrowserController(tagStore: TagStore(fileURL: root.appendingPathComponent(".tags.json")), initialFolder: root)
+        let metadata = try folder()
+        let browser = BrowserController(tagStore: TagStore(fileURL: root.appendingPathComponent(".tags.json")), initialFolder: root,
+                                        customSortStore: CustomSortStore(directory: metadata))
         defer { browser.close() }; browser.showWindow(nil)
         let views = descendants(try XCTUnwrap(browser.window?.contentView))
         let grid = try XCTUnwrap(views.compactMap { $0 as? PhotoCollectionView }.first)
@@ -204,9 +206,23 @@ final class BrowserUITests: XCTestCase {
         let first = try XCTUnwrap(grid.collectionViewLayout?.layoutAttributesForItem(at: IndexPath(item: 0, section: 0)))
         grid.updateMarquee(from: first.frame.origin, to: NSPoint(x: first.frame.maxX, y: first.frame.maxY), original: grid.photoPaths, additive: false, toggle: true)
         XCTAssertEqual(browser.selectedPhotoIDs.count, 3004)
+        grid.clearSelection?()
+        let beforeReorder = ProcessInfo.processInfo.systemUptime
+        XCTAssertTrue(browser.reorderPhotos(["3000.jpg", "3001.jpg"], relativeTo: "0001.jpg", after: false))
+        let reorderMilliseconds = (ProcessInfo.processInfo.systemUptime - beforeReorder) * 1000
+        XCTAssertEqual(browser.navigationSamples.count, navigation)
+        XCTAssertEqual(preview.filename.stringValue, "0000.jpg")
+        #if DEBUG
+        XCTAssertLessThan(reorderMilliseconds, 1000)
+        #else
+        XCTAssertLessThan(reorderMilliseconds, 250)
+        #endif
+        let persisted = expectation(description: "order saved before fixture cleanup")
+        CustomSortStore(directory: metadata).finish { persisted.fulfill() }
+        wait(for: [persisted], timeout: 10)
         if let path = ProcessInfo.processInfo.environment["PHOTOSELECT_UI_SNAPSHOT_PATH"] {
             let maximum: Double = times.last ?? 0
-            let result: [String: Any] = ["photoCount": 3005, "marqueeP95Ms": p95, "marqueeMaxMs": maximum, "previewRequestsDuringDrag": browser.navigationSamples.count - navigation, "offscreenSelected": true, "autoScroll": true, "frameCosts": grid.marqueeCosts]
+            let result: [String: Any] = ["photoCount": 3005, "customReorderMs": reorderMilliseconds, "marqueeP95Ms": p95, "marqueeMaxMs": maximum, "previewRequestsDuringDrag": browser.navigationSamples.count - navigation, "offscreenSelected": true, "autoScroll": true, "frameCosts": grid.marqueeCosts]
             let output = URL(fileURLWithPath: path).deletingLastPathComponent().appendingPathComponent("selection-performance.json")
             try JSONSerialization.data(withJSONObject: result, options: .prettyPrinted).write(to: output)
         }
@@ -676,6 +692,109 @@ final class BrowserUITests: XCTestCase {
         dateButton.performClick(nil)
         waitUntil("date metadata applied") { !browser.sorting }
         XCTAssertEqual(try Data(contentsOf: tags), original)
+    }
+
+    @MainActor
+    func testCustomSortCaptureOrderUndoFolderRestoreAndRenameScopes() throws {
+        _ = NSApplication.shared
+        let root = try folder(), other = try folder(), metadata = try folder()
+        let names = ["A.ARW", "B.ARW", "C.ARW", "D.ARW", "E.ARW"]
+        let data = jpegData()
+        let jpeg = try XCTUnwrap(CGImageSourceCreateWithData(data as CFData, nil))
+        let image = try XCTUnwrap(CGImageSourceCreateImageAtIndex(jpeg, 0, nil))
+        for (index, name) in names.enumerated() {
+            let url = root.appendingPathComponent(name)
+            let target = try XCTUnwrap(CGImageDestinationCreateWithURL(url as CFURL, "public.jpeg" as CFString, 1, nil))
+            let exif = [kCGImagePropertyExifDateTimeOriginal: "2025:12:01 12:00:0\(index)"]
+            CGImageDestinationAddImage(target, image, [kCGImagePropertyExifDictionary: exif] as CFDictionary)
+            XCTAssertTrue(CGImageDestinationFinalize(target))
+        }
+        let otherPhoto = other.appendingPathComponent("Other.ARW")
+        try data.write(to: otherPhoto)
+        let tagURL = metadata.appendingPathComponent("tags.json")
+        let store = TagStore(fileURL: tagURL)
+        let customDirectory = metadata.appendingPathComponent("order", isDirectory: true)
+        for name in ["B.ARW", "D.ARW"] {
+            let tagged = expectation(description: "seed tag")
+            store.toggle(root.appendingPathComponent(name)) { result in
+                XCTAssertEqual(try? result.get(), true); tagged.fulfill()
+            }
+            wait(for: [tagged], timeout: 5)
+        }
+        let browser = BrowserController(tagStore: store, initialFolder: root,
+                                        customSortStore: CustomSortStore(directory: customDirectory))
+        defer { browser.close() }
+        browser.showWindow(nil)
+        let views = descendants(try XCTUnwrap(browser.window?.contentView))
+        let grid = try XCTUnwrap(views.compactMap { $0 as? PhotoCollectionView }.first)
+        let preview = try XCTUnwrap(views.compactMap { $0 as? PreviewPane }.first)
+        func button(_ id: String, in views: [NSView]) throws -> NSButton {
+            try XCTUnwrap(views.compactMap { $0 as? NSButton }.first { $0.identifier?.rawValue == id })
+        }
+        let capture = try button("PhotoSort-captured", in: views)
+        let custom = try button("PhotoSort-custom", in: views)
+        waitUntil("folder loaded") { custom.isEnabled && preview.filename.stringValue == "A.ARW" }
+        capture.performClick(nil)
+        waitUntil("EXIF order applied") { capture.state == .on && !browser.sorting }
+        let before = browser.selectedPhotoIDs
+        XCTAssertTrue(browser.reorderPhotos(["D.ARW"], relativeTo: "B.ARW", after: false))
+        XCTAssertEqual(custom.state, .on)
+        XCTAssertEqual(browser.selectedPhotoIDs, before)
+        XCTAssertEqual(preview.filename.stringValue, "A.ARW")
+        browser.nextPhoto()
+        waitUntil("custom next photo") { preview.filename.stringValue == "D.ARW" }
+        XCTAssertTrue(browser.reorderPhotos(["D.ARW", "B.ARW"], relativeTo: "E.ARW", after: true))
+        browser.previousPhoto()
+        waitUntil("moved group retains relative order") { preview.filename.stringValue == "E.ARW" }
+        let undo = try XCTUnwrap(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: .command,
+                                                  timestamp: 0, windowNumber: browser.window?.windowNumber ?? 0,
+                                                  context: nil, characters: "z", charactersIgnoringModifiers: "z",
+                                                  isARepeat: false, keyCode: 6))
+        grid.keyDown(with: undo)
+        XCTAssertEqual(preview.filename.stringValue, "E.ARW")
+        capture.performClick(nil)
+        waitUntil("switch back to EXIF") { capture.state == .on && !browser.sorting }
+        browser.previousPhoto()
+        waitUntil("EXIF order restored") { preview.filename.stringValue == "D.ARW" }
+        custom.performClick(nil)
+        browser.nextPhoto()
+        waitUntil("custom order recovered") { preview.filename.stringValue == "B.ARW" }
+        browser.openFinderFile(otherPhoto)
+        waitUntil("other folder") { preview.filename.stringValue == "Other.ARW" && !browser.sorting }
+        browser.openFinderFile(root.appendingPathComponent("A.ARW"))
+        waitUntil("return to saved folder") { preview.filename.stringValue == "A.ARW" && custom.state == .on && !browser.sorting }
+        browser.nextPhoto()
+        waitUntil("custom order after folder visit") { preview.filename.stringValue == "D.ARW" }
+        let filter = try button("PhotoBrowserTagFilter", in: views)
+        filter.performClick(nil)
+        XCTAssertEqual(grid.numberOfItems(inSection: 0), 2)
+        grid.selectAll(nil)
+        browser.openBatchRename()
+        waitUntil("rename sheet") { browser.window?.attachedSheet != nil }
+        let sheet = try XCTUnwrap(browser.window?.attachedSheet)
+        let controller = try XCTUnwrap(sheet.windowController as? BatchRenameWindow)
+        waitUntil("selected preview") { controller.plan?.rows.count == 2 }
+        XCTAssertEqual(controller.plan?.rows.map(\.original), ["D.ARW", "B.ARW"])
+        XCTAssertEqual(controller.plan?.rows.map(\.proposed), ["KJG0001.ARW", "KJG0002.ARW"])
+        let controls = descendants(try XCTUnwrap(sheet.contentView))
+        try button("RenameAllScope", in: controls).performClick(nil)
+        waitUntil("whole-folder preview") { controller.plan?.rows.count == 5 }
+        XCTAssertEqual(controller.plan?.rows.map(\.original), ["A.ARW", "D.ARW", "B.ARW", "C.ARW", "E.ARW"])
+        XCTAssertEqual(controller.plan?.rows.map(\.proposed), (1...5).map { String(format: "KJG%04d.ARW", $0) })
+        sheet.performClose(nil)
+        let restarted = BrowserController(tagStore: TagStore(fileURL: tagURL), initialFolder: root,
+                                          customSortStore: CustomSortStore(directory: customDirectory))
+        defer { restarted.close() }
+        let reopened = descendants(try XCTUnwrap(restarted.window?.contentView))
+        let reopenedPreview = try XCTUnwrap(reopened.compactMap { $0 as? PreviewPane }.first)
+        let reopenedCustom = try button("PhotoSort-custom", in: reopened)
+        waitUntil("new controller restored saved order") { reopenedCustom.state == .on && !restarted.sorting && reopenedPreview.filename.stringValue == "A.ARW" }
+        restarted.nextPhoto()
+        waitUntil("persisted order after restart") { reopenedPreview.filename.stringValue == "D.ARW" }
+        try button("ResetCustomSort", in: reopened).performClick(nil)
+        waitUntil("reset goes back to standard sort") { reopenedCustom.state == .off && !restarted.sorting }
+        restarted.nextPhoto()
+        waitUntil("standard order after reset") { reopenedPreview.filename.stringValue == "E.ARW" }
     }
 
     @MainActor

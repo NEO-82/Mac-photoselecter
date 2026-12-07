@@ -1,6 +1,15 @@
 import AppKit
 import OSLog
 
+final class PhotoOrderDragSource: NSObject, NSDraggingSource {
+    var ended: (() -> Void)?
+    func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
+        context == .withinApplication ? [.copy, .move] : .copy
+    }
+    func ignoreModifierKeys(for session: NSDraggingSession) -> Bool { true }
+    func draggingSession(_ session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation) { ended?() }
+}
+
 final class PhotoCollectionView: NSCollectionView {
     var openCurrent: (() -> Void)?
     var trashCurrent: (() -> Void)?
@@ -9,13 +18,19 @@ final class PhotoCollectionView: NSCollectionView {
     var photoPaths: Set<IndexPath> = []
     var itemPaths: Set<IndexPath> = []
     var dragURLs: ((Set<IndexPath>) -> [URL])?
+    let orderDragSource = PhotoOrderDragSource()
+    var startOrderDrag: ((Set<IndexPath>) -> Bool)?
+    var undoOrder: (() -> Bool)?
+    private var insertionGuide: NSRect?
+    private var orderDragWindowPoint: NSPoint?
+    private var orderDragScroll: Timer?
     var copyAction: (() -> Void)?
     var pasteAction: (() -> Void)?
     @objc func copy(_ sender: Any?) { copyAction?() }
     @objc func paste(_ sender: Any?) { pasteAction?() }
     var copyDropOutline = false { didSet { needsDisplay = true } }
     override func draggingExited(_ sender: NSDraggingInfo?) {
-        copyDropOutline = false; super.draggingExited(sender)
+        copyDropOutline = false; clearOrderDrop(); super.draggingExited(sender)
     }
     private(set) var interactionPath: IndexPath?
     var clickSelection: ((IndexPath, NSEvent.ModifierFlags) -> Set<IndexPath>)?
@@ -45,7 +60,8 @@ final class PhotoCollectionView: NSCollectionView {
             item.setDraggingFrame(NSRect(x: origin.x + CGFloat(index % 8) * 3, y: origin.y, width: 40, height: 40), contents: image)
             return item
         }
-        beginDraggingSession(with: items, event: event, source: CopyDragSource.shared)
+        let source: NSDraggingSource = startOrderDrag?(knownSelectionPaths) == true ? orderDragSource : CopyDragSource.shared
+        beginDraggingSession(with: items, event: event, source: source)
     }
     func noteSelection(_ paths: Set<IndexPath>) { knownSelectionPaths = paths }
     func captureNativeSelection() { knownSelectionPaths = selectionIndexPaths }
@@ -66,6 +82,8 @@ final class PhotoCollectionView: NSCollectionView {
         interactionPath = nil
         if event.keyCode == 53 { applySelection([]); clearSelection?(); return }
         if event.modifierFlags.contains(.command), event.charactersIgnoringModifiers?.lowercased() == "a" { selectAll(nil); return }
+        if event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command,
+           event.charactersIgnoringModifiers?.lowercased() == "z", undoOrder?() == true { return }
         if event.keyCode == 36 || event.keyCode == 76 {
             if !event.isARepeat { openCurrent?() }; return
         }
@@ -172,6 +190,59 @@ final class PhotoCollectionView: NSCollectionView {
         marqueeFrameTimes.append((ProcessInfo.processInfo.systemUptime - started) * 1000)
         if marqueeFrameTimes.count > 128 { marqueeFrameTimes.removeFirst() }
     }
+    func orderInsertion(at windowPoint: NSPoint) -> (path: IndexPath, after: Bool, guide: NSRect)? {
+        let point = convert(windowPoint, from: nil)
+        guard visibleRect.contains(point) else { return nil }
+        let neighborhood = NSRect(x: visibleRect.minX, y: point.y - 165, width: visibleRect.width, height: 330)
+        func photoAttributes(near rect: NSRect) -> [NSCollectionViewLayoutAttributes] {
+            (collectionViewLayout?.layoutAttributesForElements(in: rect) ?? []).filter {
+                $0.representedElementCategory == .item && $0.indexPath.map { photoPaths.contains($0) } == true
+            }
+        }
+        let nearby = photoAttributes(near: neighborhood)
+        let photos = nearby.isEmpty ? photoAttributes(near: visibleRect) : nearby
+        guard let closestRow = photos.min(by: { abs($0.frame.midY - point.y) < abs($1.frame.midY - point.y) }),
+              let item = photos.filter({ abs($0.frame.midY - closestRow.frame.midY) < 1 }).min(by: {
+                  abs($0.frame.midX - point.x) < abs($1.frame.midX - point.x)
+              }), let path = item.indexPath else { return nil }
+        let frame = item.frame
+        let after: Bool
+        if point.y < frame.minY && isFlipped || point.y > frame.maxY && !isFlipped { after = false }
+        else if point.y > frame.maxY && isFlipped || point.y < frame.minY && !isFlipped { after = true }
+        else { after = point.x >= frame.midX }
+        return (path, after, NSRect(x: after ? frame.maxX : frame.minX - 3, y: frame.minY, width: 3, height: frame.height))
+    }
+
+    func showOrderDrop(at windowPoint: NSPoint, guide: NSRect) {
+        orderDragWindowPoint = windowPoint
+        setInsertionGuide(guide)
+        guard orderDragScroll == nil else { return }
+        let timer = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
+            guard let self, let windowPoint = self.orderDragWindowPoint else { return }
+            let point = self.convert(windowPoint, from: nil)
+            if self.visibleRect.contains(point), self.scrollMarquee(toward: point) {
+                self.setInsertionGuide(self.orderInsertion(at: windowPoint)?.guide)
+            }
+        }
+        orderDragScroll = timer
+        RunLoop.main.add(timer, forMode: .common)
+        RunLoop.main.add(timer, forMode: .eventTracking)
+    }
+
+    func clearOrderDrop() {
+        orderDragScroll?.invalidate()
+        orderDragScroll = nil
+        orderDragWindowPoint = nil
+        setInsertionGuide(nil)
+    }
+
+    private func setInsertionGuide(_ rect: NSRect?) {
+        guard insertionGuide != rect else { return }
+        if let insertionGuide { setNeedsDisplay(insertionGuide) }
+        insertionGuide = rect
+        if let rect { setNeedsDisplay(rect) }
+    }
+
     override func draw(_ dirtyRect: NSRect) {
         super.draw(dirtyRect)
         if copyDropOutline {
@@ -179,6 +250,7 @@ final class PhotoCollectionView: NSCollectionView {
             let outline = NSBezierPath(rect: visibleRect.insetBy(dx: 3, dy: 3))
             outline.lineWidth = 3; outline.stroke()
         }
+        if let insertionGuide { ProTheme.accent.setFill(); insertionGuide.fill() }
         if let rect = marqueeRect {
             ProTheme.accent.withAlphaComponent(0.12).setFill(); NSBezierPath(rect: rect).fill()
             ProTheme.accent.setStroke(); let border = NSBezierPath(rect: rect); border.lineWidth = 1; border.stroke()
@@ -358,6 +430,16 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
     private let trashButton = NSButton(title: "휴지통", target: nil, action: nil)
     private let taggedOnlyButton = NSButton(checkboxWithTitle: "태그된 사진만 보기", target: nil, action: nil)
     private var allEntries: [BrowserEntry] = []
+    private let customSortStore: CustomSortStore
+    private var customFolder: CustomSortFolder?
+    private var customNames: [String]?
+    private var customStorageError: String?
+    private var customActiveByFolder: [String: Bool] = [:]
+    private var standardSort = PhotoSortOrder()
+    private var orderUndo: (names: [String]?, sort: PhotoSortOrder)?
+    private var orderDrag: (folder: UUID, sort: UUID, names: Set<String>)?
+    private var reorderedThumbnails: [URL: NSImage] = [:]
+    private let resetCustomSortButton = NSButton(title: "순서 초기화", target: nil, action: nil)
     private var sortOrder = PhotoSortOrder()
     private var appliedSortOrder = PhotoSortOrder()
     private let sortMetadata = PhotoSortMetadata()
@@ -405,8 +487,9 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
     private let logger = Logger(subsystem: "dev.photoselect", category: "navigation")
 
     init(tagStore: TagStore = TagStore(), trashService: PhotoTrash = PhotoTrash(),
-         initialFolder: URL? = FileManager.default.homeDirectoryForCurrentUser, pipeline: ImagePipeline = ImagePipeline(foregroundConcurrency: 1), renameEngine: BatchRenameEngine = BatchRenameEngine()) {
-        self.pipeline = pipeline; self.renameEngine = renameEngine
+         initialFolder: URL? = FileManager.default.homeDirectoryForCurrentUser, pipeline: ImagePipeline = ImagePipeline(foregroundConcurrency: 1), renameEngine: BatchRenameEngine = BatchRenameEngine(),
+         customSortStore: CustomSortStore = CustomSortStore()) {
+        self.pipeline = pipeline; self.renameEngine = renameEngine; self.customSortStore = customSortStore
         self.tagStore = tagStore; self.trashService = trashService
         let available = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1280, height: 800)
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1280, height: 800),
@@ -506,6 +589,16 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
             guard let self, !self.fileManagementActive, !self.copyActive, !self.isTrashing else { return [] }
             return paths.sorted().compactMap { self.entries.indices.contains($0.item) ? self.entries[$0.item].url : nil }
         }
+        grid.startOrderDrag = { [weak self] paths in
+            guard let self, !paths.isEmpty,
+                  self.grid.interactionPath.map({ self.grid.photoPaths.contains($0) }) == true else { return false }
+            if self.canChangeCustomOrder, paths.isSubset(of: self.grid.photoPaths) {
+                self.orderDrag = (self.generation, self.sortGeneration, Set(paths.map { self.entries[$0.item].url.lastPathComponent }))
+            }
+            return true
+        }
+        grid.orderDragSource.ended = { [weak self] in self?.orderDrag = nil; self?.grid.clearOrderDrop() }
+        grid.undoOrder = { [weak self] in self?.undoCustomSort() ?? false }
         grid.copyAction = { [weak self] in self?.copyFiles(nil) }
         grid.pasteAction = { [weak self] in self?.pasteFiles(nil) }
         grid.registerForDraggedTypes([.fileURL])
@@ -525,6 +618,12 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         taggedOnlyButton.identifier = NSUserInterfaceItemIdentifier("PhotoBrowserTagFilter")
         taggedOnlyButton.font = .systemFont(ofSize: 11, weight: .medium)
         taggedOnlyButton.contentTintColor = ProTheme.accent
+        resetCustomSortButton.target = self; resetCustomSortButton.action = #selector(resetCustomSort)
+        resetCustomSortButton.controlSize = .small; resetCustomSortButton.bezelStyle = .rounded
+        resetCustomSortButton.identifier = NSUserInterfaceItemIdentifier("ResetCustomSort")
+        resetCustomSortButton.font = .systemFont(ofSize: 11)
+        let customBar = NSStackView(views: [taggedOnlyButton])
+        customBar.spacing = 6; customBar.orientation = .horizontal
         let sortBar = NSStackView(); sortBar.spacing = 6; sortBar.orientation = .horizontal
         for (index, criterion) in PhotoSortCriterion.allCases.enumerated() {
             let button = NSButton(title: criterion.title, target: self, action: #selector(changeSort(_:)))
@@ -533,9 +632,11 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
             button.tag = index; button.bezelStyle = .rounded; button.controlSize = .small
             button.font = .systemFont(ofSize: 11)
             button.identifier = NSUserInterfaceItemIdentifier("PhotoSort-" + criterion.rawValue)
-            sortButtons.append(button); sortBar.addArrangedSubview(button)
+            sortButtons.append(button)
+            (criterion == .custom ? customBar : sortBar).addArrangedSubview(button)
         }
-        let photoHeader = NSStackView(views: [taggedOnlyButton, sortBar])
+        customBar.addArrangedSubview(resetCustomSortButton)
+        let photoHeader = NSStackView(views: [customBar, sortBar])
         photoHeader.orientation = .vertical; photoHeader.alignment = .leading; photoHeader.spacing = 6
         updateSortButtons()
         let photoPane = pane(title: "현재 폴더 · 모든 항목", content: photoScroll, filter: photoHeader)
@@ -611,6 +712,8 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
                 self.renamePreparation?.cancel(); self.sortMetadata.clear()
                 if !self.renameBusy { self.preparingRename = false; self.renameWindow?.invalidatePreviewForDeviceChange() }
                 self.generation = UUID(); self.imageGeneration = UUID(); self.displayed = nil
+                self.customFolder = nil; self.customNames = nil; self.orderUndo = nil; self.orderDrag = nil
+                self.grid.clearOrderDrop(); self.updateSortButtons()
                 self.previewError = "저장장치 변경 감지 — 새로고침하거나 폴더를 다시 선택하세요"
                 self.viewer?.canvas.decoded = nil; self.preview.clear()
                 self.viewer?.hud.stringValue = "저장장치 변경 감지 — Esc로 돌아가 폴더를 다시 선택하세요"
@@ -706,13 +809,14 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         return box
     }
     private func setStatus(_ message: String, error: Bool = false) {
+        let sortSuffix = customStorageError != nil && !message.contains("사용자 정의 순서 저장소 오류") ? " · 사용자 정의 순서 저장소 오류" : ""
         let suffix = tagStorageError != nil && !message.contains("태그") ? " · 태그 저장소 오류" : ""
         let summary = currentFolder.map { "\($0.path) — \(entries.count)개 항목 · \(list.photos.count)장 사진" }
         let visible = summary.flatMap { message.contains(currentFolder?.path ?? "") ? nil : $0 + " · " } ?? ""
-        status.stringValue = visible + message + suffix
+        status.stringValue = visible + message + suffix + sortSuffix
         status.setAccessibilityLabel(status.stringValue)
-        status.toolTip = visible + message + (tagStorageError.map { "\n태그: " + $0 } ?? "")
-        status.textColor = error || tagStorageError != nil ? .systemRed : ProTheme.secondary
+        status.toolTip = visible + message + (tagStorageError.map { "\n태그: " + $0 } ?? "") + (customStorageError.map { "\n사용자 정의 정렬: " + $0 } ?? "")
+        status.textColor = error || tagStorageError != nil || customStorageError != nil ? .systemRed : ProTheme.secondary
     }
     @objc func toggleHiddenFiles(_ sender: NSMenuItem) {
         tree.showHidden.toggle(); sender.state = tree.showHidden ? .on : .off
@@ -847,7 +951,7 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         imageGeneration = UUID(); pipeline.clear(); thumbnails.clear()
         sortRequest?.cancel(); sortGeneration = UUID()
         request?.cancel()
-        tagStore.finishPendingWrites(completion: completion)
+        customSortStore.finish { [tagStore] in tagStore.finishPendingWrites(completion: completion) }
     }
     private func loadFolder(_ url: URL, lease: FolderLease, preserving: URL? = nil, preserveImages: Bool = false) {
         if currentFolder.map(TagStore.key) != TagStore.key(url) { selectedPhotoIDs = []; selectedOtherIDs = []; selectionAnchorID = nil }
@@ -858,6 +962,8 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         previousPhotoIndex = nil; loading = false
         sortRequest?.cancel(); sortGeneration = UUID(); sorting = false
         folderLoading = true
+        orderUndo = nil; orderDrag = nil; grid.clearOrderDrop()
+        customFolder = nil; customNames = nil; customStorageError = nil; reorderedThumbnails.removeAll()
         imageGeneration = UUID(); allEntries = []; entries = []; selectedURL = nil; list.replace(with: [])
         if preserveImages { pipeline.suspendForFileChanges(); thumbnails.suspendForFileChanges() }
         else { pipeline.clear(); thumbnails.clear() }
@@ -869,12 +975,32 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         setStatus("읽는 중: \(url.path)")
         let showHidden = tree.showHidden
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-            let result = Result { try withExtendedLifetime(lease) { try BrowserEntry.read(url, showHidden: showHidden) } }
+            guard let self else { return }
+            let result = Result {
+                try withExtendedLifetime(lease) {
+                    let entries = try BrowserEntry.read(url, showHidden: showHidden)
+                    let folder = CustomSortFolder.read(url)
+                    let saved = Result { try folder.flatMap {
+                        try self.customSortStore.restore($0, entries: entries, includesHidden: showHidden, update: true) {
+                            try !self.renameEngine.pending(in: url).isEmpty
+                        }
+                    } }
+                    return (entries, folder, saved)
+                }
+            }
             DispatchQueue.main.async {
-                guard let self, self.generation == token else { return }
+                guard self.generation == token else { return }
                 switch result {
-                case .success(let urls):
+                case .success(let (urls, folder, saved)):
                     self.folderLoading = false; self.allEntries = urls
+                    self.customFolder = folder
+                    switch saved {
+                    case .success(let names): self.customNames = names
+                    case .failure(let error): self.customSortError(error)
+                    }
+                    let activate = folder.map { self.customActiveByFolder[$0.key] ?? true } ?? false
+                    self.sortOrder = self.customNames != nil && activate ? PhotoSortOrder(criterion: .custom) : self.standardSort
+                    self.updateSortButtons()
                     self.selectedURL = urls.first { TagStore.key($0.url) == preserving.map(TagStore.key) }?.url
                     if requestedFile != nil, let entry = urls.first(where: { $0.url == self.selectedURL && $0.isPhoto }) {
                         self.selectedPhotoIDs = [entry.selectionID]
@@ -900,14 +1026,24 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         guard !fileManagementActive, !copyActive, !sorting, !isTrashing, !finishingTagWrites, let folder = currentFolder, let lease else { return }
         preparingRename = true; updateBadges(); let token = generation
         let order = appliedSortOrder, volume = BatchRenameEngine.volume(folder).0
+        let savedFolder = customFolder
         let selectedIDs = selectedPhotoIDs
         setStatus("현재 폴더의 전체 사진 미리보기 준비 중…")
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             guard let self else { return }
-            let result = Result { () -> (URL?, [BrowserEntry], Set<String>) in
+            let result = Result { () -> (URL?, [BrowserEntry], Set<String>, PhotoSortOrder) in
                 let pending = try self.renameEngine.pending(in: folder).first
-                if let pending { return (pending, [], []) }
-                return (nil, try BrowserEntry.read(folder, showHidden: true), Set(try FileManager.default.contentsOfDirectory(atPath: folder.path)))
+                if let pending { return (pending, [], [], order) }
+                let entries = try BrowserEntry.read(folder, showHidden: true)
+                var verifiedOrder = order
+                if order.criterion == .custom {
+                    guard let savedFolder, CustomSortFolder.read(folder)?.key == savedFolder.key,
+                          let names = try self.customSortStore.restore(savedFolder, entries: entries, includesHidden: true, update: false) else {
+                        throw RenameProblem(message: "저장된 사용자 정의 순서를 확인할 수 없습니다. 폴더를 새로고침하세요.")
+                    }
+                    verifiedOrder.customNames = names
+                }
+                return (nil, entries, Set(try FileManager.default.contentsOfDirectory(atPath: folder.path)), verifiedOrder)
             }
             DispatchQueue.main.async {
                 guard self.generation == token, !self.finishingTagWrites else { self.preparingRename = false; self.updateBadges(); return }
@@ -918,7 +1054,7 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
                         self.preparingRename = false
                         self.presentRename(folder: folder, photos: [], names: [], orderTitle: order.title, lease: lease, volume: volume, recovery: journal, selectedIDs: [])
                     } else {
-                        self.renamePreparation = self.sortMetadata.prepare(value.1.filter(RenamePlan.isTargetPhoto), order: order, lease: lease) { [weak self] sorted in
+                        self.renamePreparation = self.sortMetadata.prepare(value.1.filter(RenamePlan.isTargetPhoto), order: value.3, lease: lease) { [weak self] sorted in
                             guard let self, self.generation == token, !self.finishingTagWrites else { return }
                             self.preparingRename = false
                             let photos = sorted.filter(RenamePlan.isTargetPhoto)
@@ -954,6 +1090,11 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
             guard let self else { return }
             self.renameBusy = false
             if let paths = result.taggedPaths { self.taggedPaths = paths }
+            if let customFolder = self.customFolder {
+                self.customSortStore.remap(result.mapping, folder: customFolder, lease: lease) { [weak self] error in
+                    if let error { self?.customSortError(error) }
+                }
+            }
             if let pending = self.pendingExit { self.pendingExit = nil; self.finishPendingTagWrites(completion: pending); return }
             let selected = self.selectedURL.flatMap { old in result.mapping.first { TagStore.key($0.key) == TagStore.key(old) }?.value ?? old }
             let renamedURLs = Dictionary(uniqueKeysWithValues: result.mapping.map { (TagStore.key($0.key), $0.value) })
@@ -973,20 +1114,106 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         for (index, button) in sortButtons.enumerated() {
             let criterion = PhotoSortCriterion.allCases[index]
             let active = sortOrder.criterion == criterion
-            button.title = criterion.title + (active ? (sortOrder.ascending ? " ↑" : " ↓") : "")
+            button.title = active ? sortOrder.title : criterion.title
             button.contentTintColor = active ? ProTheme.accent : ProTheme.secondary
             button.state = active ? .on : .off
         }
     }
+    private var canChangeCustomOrder: Bool {
+        customFolder != nil && !folderLoading && !sorting && !fileManagementActive && !isTrashing && !copyActive && !finishingTagWrites
+    }
+
     @objc private func changeSort(_ sender: NSButton) {
-        guard !fileManagementActive else { return }
-        sortOrder.choose(PhotoSortCriterion.allCases[sender.tag]); updateSortButtons()
-        applyCurrentSort()
+        guard !fileManagementActive, !folderLoading else { return }
+        let criterion = PhotoSortCriterion.allCases[sender.tag]
+        if criterion == .custom {
+            guard canChangeCustomOrder else { updateSortButtons(); return }
+            if customNames == nil {
+                setCustomOrder(CustomPhotoOrder.names(allEntries), undoable: true)
+            } else {
+                applyCustomOrder()
+            }
+        } else {
+            if sortOrder.criterion == .custom, standardSort.criterion == criterion { sortOrder = standardSort }
+            else { sortOrder.choose(criterion); sortOrder.customNames = [] }
+            standardSort = sortOrder
+            if let folder = customFolder { customActiveByFolder[folder.key] = false }
+            updateSortButtons()
+            applyCurrentSort()
+        }
         window?.makeFirstResponder(grid)
     }
+
+    private func customSortError(_ error: Error) {
+        customStorageError = error.localizedDescription
+        setStatus("사용자 정의 순서 저장소 오류: " + error.localizedDescription, error: true)
+    }
+
+    private func persistCustomOrder() {
+        guard let folder = customFolder, let lease else { return }
+        let token = generation
+        customSortStore.save(customNames, entries: allEntries, folder: folder, lease: lease) { [weak self] error in
+            guard let self, self.generation == token else { return }
+            if let error { self.customSortError(error) }
+            else { self.customStorageError = nil }
+        }
+    }
+
+    private func setCustomOrder(_ names: [String], undoable: Bool) {
+        if undoable { orderUndo = (customNames, appliedSortOrder) }
+        customNames = names
+        applyCustomOrder()
+        persistCustomOrder()
+    }
+
+    private func applyCustomOrder() {
+        guard let names = customNames else { return }
+        sortGeneration = UUID()
+        let order = PhotoSortOrder(criterion: .custom, customNames: names)
+        sortOrder = order; appliedSortOrder = order
+        if let folder = customFolder { customActiveByFolder[folder.key] = true }
+        allEntries = order.arrange(allEntries)
+        updateSortButtons()
+        applyTagFilter(reordering: true)
+    }
+
+    @objc private func resetCustomSort() {
+        guard canChangeCustomOrder, customNames != nil else { return }
+        orderUndo = (customNames, appliedSortOrder)
+        customNames = nil
+        if let folder = customFolder { customActiveByFolder[folder.key] = false }
+        sortOrder = standardSort; updateSortButtons(); persistCustomOrder(); applyCurrentSort()
+        window?.makeFirstResponder(grid)
+    }
+
+    @discardableResult private func undoCustomSort() -> Bool {
+        guard canChangeCustomOrder, let undo = orderUndo else { return false }
+        orderUndo = nil; customNames = undo.names
+        if undo.sort.criterion == .custom, customNames != nil { applyCustomOrder() }
+        else {
+            sortOrder = undo.sort; standardSort = undo.sort
+            if let folder = customFolder { customActiveByFolder[folder.key] = false }
+            updateSortButtons(); applyCurrentSort()
+        }
+        persistCustomOrder()
+        return true
+    }
+
+    private func removeFromCustomOrder(_ names: Set<String>) {
+        guard customNames != nil, !names.isEmpty else { return }
+        customNames?.removeAll { names.contains($0) }
+        sortOrder.customNames.removeAll { names.contains($0) }
+        appliedSortOrder.customNames.removeAll { names.contains($0) }
+        orderUndo = nil
+        persistCustomOrder()
+    }
+
     private func applyCurrentSort(restoreScroll: NSPoint? = nil) {
         sortRequest?.cancel(); sortGeneration = UUID(); let token = sortGeneration
         guard let lease else { appliedSortOrder = sortOrder; applyTagFilter(); return }
+        if sortOrder.criterion == .custom, let customNames {
+            sortOrder.customNames = CustomPhotoOrder.merge(customNames, with: CustomPhotoOrder.names(allEntries))
+        }
         sorting = true; updateBadges()
         setStatus(sortOrder.criterion == .captured ? "촬영 시간 분석 중… 목록 순서는 분석 완료 후 한 번에 적용됩니다" : "사진 정렬 중…")
         sortRequest = sortMetadata.prepare(allEntries, order: sortOrder, lease: lease) { [weak self] prepared in
@@ -1005,7 +1232,13 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         window?.makeFirstResponder(grid)
     }
     // Project only the already loaded folder. Never reload files or clear image caches.
-    private func applyTagFilter() {
+    private func applyTagFilter(reordering: Bool = false) {
+        reorderedThumbnails.removeAll(keepingCapacity: true)
+        if reordering {
+            for case let item as ThumbnailItem in grid.visibleItems() {
+                if let url = item.representedURL, let image = item.imageView?.image { reorderedThumbnails[url] = image }
+            }
+        }
         let previousURL = selectedURL
         let previousIndex = list.selectedIndex ?? 0
         entries = taggedOnlyButton.state == .on
@@ -1037,7 +1270,7 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         synchronizeGrid(reload: true)
         if let index = list.selectedIndex {
             if previousURL != selectedURL || (displayed == nil && !loading && previewError == nil) { showPhoto(index) }
-            else { updateHUD(); updateBadges(); prepareNeighbors() }
+            else { updateHUD(); updateBadges(); if !reordering { prepareNeighbors() } }
         } else if let index = entries.firstIndex(where: { $0.url == selectedURL }) {
             selectEntry(at: index)
         } else if !entries.isEmpty {
@@ -1126,7 +1359,9 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
             item.tagMarker.isHidden = true
             return item
         }
-        if let lease {
+        if let image = reorderedThumbnails.removeValue(forKey: photo.url) {
+            item.imageView?.image = image
+        } else if let lease {
             item.request = thumbnails.load(photo, lease: lease, quality: .thumbnail) { [weak self, weak item] result, _ in
                 guard let self, self.generation == token, let item, item.representedURL == photo.url else { return }
                 switch result {
@@ -1279,7 +1514,12 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         tagButton.isEnabled = list.selectedPhoto != nil && !finishingTagWrites && !fileManagementActive
         trashButton.isEnabled = !selectedPhotoIDs.isEmpty && !isTrashing && !fileManagementActive && !copyActive
         renameButton.isEnabled = currentFolder != nil && !fileManagementActive && !sorting && !folderLoading && !finishingTagWrites && !isTrashing && !copyActive
-        for button in sortButtons { button.isEnabled = !fileManagementActive && !folderLoading && !finishingTagWrites }
+        for button in sortButtons {
+            let custom = PhotoSortCriterion.allCases[button.tag] == .custom
+            button.isEnabled = custom ? canChangeCustomOrder : !fileManagementActive && !folderLoading && !finishingTagWrites
+        }
+        resetCustomSortButton.isHidden = customNames == nil
+        resetCustomSortButton.isEnabled = canChangeCustomOrder
         taggedOnlyButton.isEnabled = !fileManagementActive
         let tagged = list.selectedPhoto.map { taggedPaths.contains(TagStore.key($0.url)) } ?? false
         tagButton.contentTintColor = tagged ? ProTheme.accent : nil
@@ -1338,7 +1578,9 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
                 let failures = results.compactMap { url, result -> String? in
                     if case .failure(let error) = result { return url.lastPathComponent + ": " + PhotoTrash.errorMessage(for: error) }; return nil
                 }
+                let removed = self.allEntries.filter { succeeded.contains(TagStore.key($0.url)) }
                 self.allEntries.removeAll { succeeded.contains(TagStore.key($0.url)) }
+                self.removeFromCustomOrder(Set(CustomPhotoOrder.names(removed)))
                 if let folder = self.currentFolder { self.tree.refresh(url: folder) }
                 self.applyTagFilter()
                 let message = "휴지통 이동 완료 \(succeeded.count)장 · 실패 \(failures.count)장"
@@ -1375,6 +1617,7 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
             case .success(let receipt):
                 guard self.generation == token else { return }
                 self.allEntries.removeAll { $0.url == photo.url }
+                self.removeFromCustomOrder([photo.url.lastPathComponent])
                 self.actionMessage = nil
                 if let folder = self.currentFolder { self.tree.refresh(url: folder) }
                 self.applyTagFilter()
@@ -1434,12 +1677,25 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
                 if let folder = self.currentFolder, TagStore.key(folder) == TagStore.key(destination), let lease = self.lease {
                     // Read the new list without suspending or emptying decoded caches.
                     let token = self.generation, showHidden = self.tree.showHidden
+                    let customFolder = self.customFolder
                     DispatchQueue.global(qos: .utility).async {
-                        let result = Result { try withExtendedLifetime(lease) { try BrowserEntry.read(folder, showHidden: showHidden) } }
+                        let result = Result {
+                            try withExtendedLifetime(lease) {
+                                let entries = try BrowserEntry.read(folder, showHidden: showHidden)
+                                let names = Result { try customFolder.flatMap {
+                                    try self.customSortStore.restore($0, entries: entries, includesHidden: showHidden, update: true) {
+                                        try !self.renameEngine.pending(in: folder).isEmpty
+                                    }
+                                } }
+                                return (entries, names)
+                            }
+                        }
                         DispatchQueue.main.async {
                             guard self.generation == token else { return }
-                            if case .success(let entries) = result {
+                            if case .success(let (entries, names)) = result {
                                 self.allEntries = entries
+                                if let restored = try? names.get() { self.customNames = restored }
+                                if case .failure(let error) = names { self.customSortError(error) }
                                 self.applyCurrentSort(restoreScroll: self.grid.enclosingScrollView?.contentView.bounds.origin)
                             }
                             else if case .failure(let error) = result { self.setStatus(error.localizedDescription, error: true) }
@@ -1461,21 +1717,72 @@ final class BrowserController: NSWindowController, NSCollectionViewDataSource, N
         guard let currentFolder else { return nil }
         return (IndexPath(item: entries.count, section: 0), currentFolder)
     }
+    private func isOrderDrag(_ draggingInfo: NSDraggingInfo) -> Bool {
+        (draggingInfo.draggingSource as? PhotoOrderDragSource) === grid.orderDragSource
+    }
+
+    private func activeOrderDrag() -> Set<String>? {
+        guard canChangeCustomOrder, let drag = orderDrag, drag.folder == generation, drag.sort == sortGeneration else { return nil }
+        return drag.names
+    }
+
+    @discardableResult
+    func reorderPhotos(_ moving: Set<String>, relativeTo anchor: String, after: Bool) -> Bool {
+        guard canChangeCustomOrder else { return false }
+        let visible = Set(CustomPhotoOrder.names(entries))
+        guard moving.isSubset(of: visible), visible.contains(anchor) else { return false }
+        let current = CustomPhotoOrder.names(allEntries)
+        let base: [String]
+        if appliedSortOrder.criterion == .custom {
+            base = CustomPhotoOrder.merge(customNames ?? [], with: current)
+        } else {
+            let loaded = Set(current)
+            // Keep positions from the displayed standard sort. Retain existing
+            // hidden-on-disk entries outside this projection.
+            base = current + (customNames ?? []).filter { !loaded.contains($0) }
+        }
+        guard let index = base.firstIndex(of: anchor) else { return false }
+        let changed = CustomPhotoOrder.move(base, names: moving, at: index + (after ? 1 : 0))
+        guard changed != base else { return false }
+        setCustomOrder(changed, undoable: true)
+        return true
+    }
+
     func collectionView(_ collectionView: NSCollectionView, validateDrop draggingInfo: NSDraggingInfo,
                         proposedIndexPath proposedDropIndexPath: AutoreleasingUnsafeMutablePointer<NSIndexPath>,
                         dropOperation proposedDropOperation: UnsafeMutablePointer<NSCollectionView.DropOperation>) -> NSDragOperation {
         grid.copyDropOutline = false
-        guard let (path, target) = gridDropTarget(draggingInfo) else { return [] }
+        let copyTarget = gridDropTarget(draggingInfo)
+        if isOrderDrag(draggingInfo), copyTarget.map({ $0.0.item == entries.count }) ?? true {
+            guard activeOrderDrag() != nil, let insertion = grid.orderInsertion(at: draggingInfo.draggingLocation) else {
+                grid.clearOrderDrop(); return []
+            }
+            grid.showOrderDrop(at: draggingInfo.draggingLocation, guide: insertion.guide)
+            proposedDropIndexPath.pointee = IndexPath(item: insertion.path.item + (insertion.after ? 1 : 0), section: 0) as NSIndexPath
+            proposedDropOperation.pointee = .before
+            return .move
+        }
+        grid.clearOrderDrop()
+        guard let (path, target) = copyTarget else { return [] }
         grid.copyDropOutline = path.item == entries.count
         proposedDropIndexPath.pointee = path as NSIndexPath
         proposedDropOperation.pointee = path.item < entries.count ? .on : .before
         setStatus("복사 대상: " + target.path)
         return .copy
     }
+
     func collectionView(_ collectionView: NSCollectionView, acceptDrop draggingInfo: NSDraggingInfo,
                         indexPath: IndexPath, dropOperation: NSCollectionView.DropOperation) -> Bool {
         grid.copyDropOutline = false
-        guard let (_, target) = gridDropTarget(draggingInfo) else { return false }
+        grid.clearOrderDrop()
+        let copyTarget = gridDropTarget(draggingInfo)
+        if isOrderDrag(draggingInfo), copyTarget.map({ $0.0.item == entries.count }) ?? true {
+            guard let moving = activeOrderDrag(), let insertion = grid.orderInsertion(at: draggingInfo.draggingLocation),
+                  entries.indices.contains(insertion.path.item) else { return false }
+            let anchor = entries[insertion.path.item].url.lastPathComponent
+            return reorderPhotos(moving, relativeTo: anchor, after: insertion.after)
+        }
+        guard let (_, target) = copyTarget else { return false }
         return beginCopy(FileClipboard.read(draggingInfo.draggingPasteboard), to: target)
     }
     private func reportActionError(_ message: String, target: URL) {

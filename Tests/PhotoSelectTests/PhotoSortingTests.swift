@@ -40,6 +40,17 @@ final class PhotoSortingTests: XCTestCase {
         let arranged = PhotoSortOrder(criterion: .size, ascending: true).arrange(mixed)
         XCTAssertEqual(arranged[0].url, folder.url); XCTAssertEqual(arranged[2].url, document.url)
     }
+    func testCustomOrderPreservesMovedGroupAndAppendsUnknownPhotos() {
+        let names = ["A.ARW", "B.ARW", "C.ARW", "D.ARW", "E.ARW"]
+        let moved = CustomPhotoOrder.move(names, names: ["D.ARW", "E.ARW"], at: 1)
+        XCTAssertEqual(moved, ["A.ARW", "D.ARW", "E.ARW", "B.ARW", "C.ARW"])
+        XCTAssertEqual(CustomPhotoOrder.move(moved, names: ["D.ARW", "E.ARW"], at: 2), moved)
+        XCTAssertEqual(CustomPhotoOrder.move(moved, names: ["A.ARW"], at: moved.count), Array(moved.dropFirst()) + ["A.ARW"])
+        let entries = (names + ["0.ARW"]).map { BrowserEntry(url: URL(fileURLWithPath: "/photos/" + $0), isDirectory: false) }
+        let order = PhotoSortOrder(criterion: .custom, customNames: moved)
+        XCTAssertEqual(CustomPhotoOrder.names(order.photos(entries)), moved + ["0.ARW"])
+    }
+
     func testEXIFOriginalDateHasPriorityAndMissingDateHasNoFilesystemFallback() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)

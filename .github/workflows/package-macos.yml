@@ -9,7 +9,7 @@ on:
       version:
         description: 'App version (e.g. 0.1.0)'
         required: true
-        default: '0.7.9'
+        default: '0.7.10'
         type: string
       runner:
         description: 'macOS runner (auto uses the xcode-27 Apple Silicon image)'
@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PHOTOSELECT_VERSION: ${{ inputs.version || '0.7.9' }}
+  PHOTOSELECT_VERSION: ${{ inputs.version || '0.7.10' }}
   PHOTOSELECT_BUILD_NUMBER: ${{ github.run_number }}
   PHOTOSELECT_UI_SNAPSHOT_PATH: .build/browser-layout.png
 
@@ -63,7 +63,7 @@ jobs:
           assert not any(c.find(t) is not None for c in cases for t in ('failure', 'error', 'skipped'))
           PYTRANSFER
             xcrun swift test --jobs 2 --parallel --num-workers 1 \
-              --filter 'BatchRenameTests|BrowserUITests.testSelectedRenameScopeTagFilterMixedFilesAndIdentityPreservation|BrowserUITests.testBatchRenamePreviewWhileTaggedFilterIncludesEveryPhotoAndKeepsTags' \
+              --filter 'BatchRenameTests|BrowserUITests.testCustomSortCaptureOrderUndoFolderRestoreAndRenameScopes|BrowserUITests.testSelectedRenameScopeTagFilterMixedFilesAndIdentityPreservation|BrowserUITests.testBatchRenamePreviewWhileTaggedFilterIncludesEveryPhotoAndKeepsTags' \
               --xunit-output .build/batch-rename-results.xml
             python3 - <<'PYRENAME'
           import xml.etree.ElementTree as ET
@@ -94,6 +94,8 @@ jobs:
               'testResponderPasteCopiesAndClearsStaleDestinationTagWhilePreservingOriginal',
               'testEverySavedZoomRendersAtSelectedSizeAndSurvivesDeleteAndNavigation',
               'testVolumeRenameCountsTimingAndModificationDates',
+              'testVolumeCustomSortRestoresVerifiedFilesAfterRenameAddDeleteAndReplacement',
+              'testCustomSortCaptureOrderUndoFolderRestoreAndRenameScopes',
           }
           names = {case.get('name', '').removesuffix('()') for case in cases}
           assert required <= names, f'Missing UI checks: {required - names}'

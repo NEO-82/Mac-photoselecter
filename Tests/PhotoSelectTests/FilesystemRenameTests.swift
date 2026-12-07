@@ -225,6 +225,48 @@ final class FilesystemRenameTests: XCTestCase {
                 URL(fileURLWithPath: output.replacingOccurrences(of: "filesystem-integration-", with: "filesystem-real14-")))
         }
     }
+    func testVolumeCustomSortRestoresVerifiedFilesAfterRenameAddDeleteAndReplacement() throws {
+        let root = try folder(), metadata = try folder(onVolume: false)
+        let customFolder = try XCTUnwrap(CustomSortFolder.read(root))
+        let customStore = CustomSortStore(directory: metadata)
+        let names = ["A.ARW", "D.ARW", "B.ARW", "C.ARW", "E.ARW"]
+        for name in names { try Data(name.utf8).write(to: root.appendingPathComponent(name)) }
+        let lease = FolderLease(root)
+        func entries() throws -> [BrowserEntry] { try BrowserEntry.read(root, showHidden: true) }
+        func restore() throws -> [String]? {
+            try CustomSortStore(directory: metadata).restore(customFolder, entries: entries(), includesHidden: true, update: true)
+        }
+        let saved = expectation(description: "custom sort saved")
+        customStore.save(names, entries: try entries(), folder: customFolder, lease: lease) { error in
+            XCTAssertNil(error); saved.fulfill()
+        }
+        wait(for: [saved], timeout: 10)
+        XCTAssertEqual(try restore(), names)
+        let separateFolder = try XCTUnwrap(CustomSortFolder.read(try folder()))
+        XCTAssertNil(try customStore.restore(separateFolder, entries: [], includesHidden: true, update: false))
+        let order = PhotoSortOrder(criterion: .custom, customNames: names)
+        let preview = try RenamePlan.make(folder: root, photos: order.photos(entries()), orderTitle: order.title,
+                                          settings: RenameSettings(prefix: "Wedding_"), existingNames: Set(names))
+        XCTAssertEqual(preview.rows.map(\.original), names)
+        let outcome = try execute(engine(), preview, store())
+        XCTAssertTrue(outcome.completed, outcome.message)
+        let finished = expectation(description: "rename mapping persisted")
+        customStore.remap(outcome.mapping, folder: customFolder, lease: lease) { error in
+            XCTAssertNil(error); finished.fulfill()
+        }
+        wait(for: [finished], timeout: 10)
+        let renamed = preview.rows.map(\.proposed)
+        XCTAssertEqual(try restore(), renamed)
+        for (original, destination) in zip(names, renamed) {
+            XCTAssertEqual(try Data(contentsOf: root.appendingPathComponent(destination)), Data(original.utf8))
+        }
+        try FileManager.default.removeItem(at: root.appendingPathComponent(renamed[1]))
+        try Data("new file".utf8).write(to: root.appendingPathComponent("00.ARW"))
+        XCTAssertEqual(try restore(), [renamed[0], renamed[2], renamed[3], renamed[4], "00.ARW"])
+        try Data("different replacement".utf8).write(to: root.appendingPathComponent(renamed[0]), options: .atomic)
+        XCTAssertEqual(try restore(), [renamed[2], renamed[3], renamed[4], "00.ARW", renamed[0]])
+    }
+
     func testVolumeRenameCountsTimingAndModificationDates() throws {
         var rows: [[String: Any]] = []
         let batches = [(1, "Wedding_", ""), (14, "Wedding_", ""), (100, "", ""),

@@ -2,25 +2,34 @@ import Foundation
 import ImageIO
 
 enum PhotoSortCriterion: String, CaseIterable {
-    case name, captured, size
-    var title: String { switch self { case .name: return "파일 이름순"; case .captured: return "촬영 시간순"; case .size: return "크기순" } }
+    case name, captured, size, custom
+    var title: String { switch self { case .name: return "파일 이름순"; case .captured: return "촬영 시간순"; case .size: return "크기순"; case .custom: return "사용자 정의 정렬" } }
 }
 struct PhotoSortOrder: Equatable {
     var criterion: PhotoSortCriterion = .name
     var ascending = true
+    var customNames: [String] = []
     mutating func choose(_ criterion: PhotoSortCriterion) {
-        if self.criterion == criterion { ascending.toggle() }
+        if self.criterion == criterion { if criterion != .custom { ascending.toggle() } }
         else { self.criterion = criterion; ascending = true }
     }
-    var title: String { criterion.title + (ascending ? " ↑" : " ↓") }
+    var title: String { criterion == .custom ? criterion.title : criterion.title + (ascending ? " ↑" : " ↓") }
     static func nameBefore(_ a: BrowserEntry, _ b: BrowserEntry) -> Bool {
         let result = a.url.lastPathComponent.localizedStandardCompare(b.url.lastPathComponent)
         if result != .orderedSame { return result == .orderedAscending }
         return a.url.lastPathComponent < b.url.lastPathComponent
     }
     func photos(_ entries: [BrowserEntry]) -> [BrowserEntry] {
-        entries.filter(\.isPhoto).sorted { a, b in
+        var ranks: [String: Int] = [:]
+        if criterion == .custom {
+            for (index, name) in customNames.enumerated() where ranks[name] == nil { ranks[name] = index }
+        }
+        return entries.filter(\.isPhoto).sorted { a, b in
             switch criterion {
+            case .custom:
+                let aRank = ranks[a.url.lastPathComponent] ?? Int.max
+                let bRank = ranks[b.url.lastPathComponent] ?? Int.max
+                if aRank != bRank { return aRank < bRank }
             case .name:
                 return ascending ? Self.nameBefore(a, b) : Self.nameBefore(b, a)
             case .captured:
