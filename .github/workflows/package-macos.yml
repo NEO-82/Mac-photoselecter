@@ -12,11 +12,11 @@ on:
         default: '1.0.0'
         type: string
       runner:
-        description: 'macOS runner (auto uses the xcode-27 Apple Silicon image)'
+        description: 'macOS runner (auto uses macOS 26 on Apple Silicon)'
         required: false
         default: auto
         type: choice
-        options: [auto, macos-15, macos-15-intel, xcode-27]
+        options: [auto, macos-26, macos-15, macos-15-intel, xcode-27]
 
 permissions:
   contents: read
@@ -32,8 +32,8 @@ env:
 
 jobs:
   package:
-    # The macOS 15 worker stalled in Finder UI tests. Keep it available for explicit runs.
-    runs-on: ${{ inputs.runner != '' && inputs.runner != 'auto' && inputs.runner || 'xcode-27' }}
+    # macOS 27 intermittently disconnects disposable exFAT images during copy tests.
+    runs-on: ${{ inputs.runner != '' && inputs.runner != 'auto' && inputs.runner || 'macos-26' }}
     timeout-minutes: 45
     permissions:
       contents: write
