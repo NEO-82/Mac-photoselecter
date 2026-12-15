@@ -14,7 +14,7 @@ Independent worker visible area: (1280.0, 851.0)
 Building for debugging...
 [0/11] /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/arm64-apple-macosx/debug/PhotoSelectPackageTests.derived/runner.swift
 [1/11] Write sources
-[3/11] Write PhotoSelect-entitlement.plist
+[4/11] Write PhotoSelect-entitlement.plist
 [5/11] Write swift-version-7974D3F7F03D5E95.txt
 [7/19] Compiling PhotoSelect App.swift
 [8/19] Compiling PhotoSelect BatchRename.swift
@@ -34,7 +34,8 @@ Building for debugging...
 [21/26] Write Objects.LinkFileList
 [22/26] Linking PhotoSelect
 [23/26] Applying PhotoSelect
-[25/34] Compiling PhotoSelectTests BatchRenameTests.swift
+[25/34] Emitting module PhotoSelectTests
+[26/34] Compiling PhotoSelectTests BatchRenameTests.swift
 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FileTransferUITests.swift:53:83: warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
  51 |         NSApp.mainMenu = AppMenus.make(for: browser)
  52 |         NSApp.activate(ignoringOtherApps: true)
@@ -52,7 +53,7 @@ Building for debugging...
  92 |         waitUntil("browser key window; canBecomeKey=\(window.canBecomeKey), active=\(NSApp.isActive)") { NSApp.keyWindow === window }
 
 [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[26/34] Compiling PhotoSelectTests BrowserUITests.swift
+[27/34] Compiling PhotoSelectTests BrowserUITests.swift
 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FileTransferUITests.swift:53:83: warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
  51 |         NSApp.mainMenu = AppMenus.make(for: browser)
  52 |         NSApp.activate(ignoringOtherApps: true)
@@ -70,7 +71,7 @@ Building for debugging...
  92 |         waitUntil("browser key window; canBecomeKey=\(window.canBecomeKey), active=\(NSApp.isActive)") { NSApp.keyWindow === window }
 
 [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[27/34] Compiling PhotoSelectTests EmbeddedPreviewTests.swift
+[28/34] Compiling PhotoSelectTests EmbeddedPreviewTests.swift
 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FileTransferUITests.swift:53:83: warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
  51 |         NSApp.mainMenu = AppMenus.make(for: browser)
  52 |         NSApp.activate(ignoringOtherApps: true)
@@ -88,7 +89,7 @@ Building for debugging...
  92 |         waitUntil("browser key window; canBecomeKey=\(window.canBecomeKey), active=\(NSApp.isActive)") { NSApp.keyWindow === window }
 
 [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[28/34] Compiling PhotoSelectTests FileCopyTests.swift
+[29/34] Compiling PhotoSelectTests FileCopyTests.swift
 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FileTransferUITests.swift:53:83: warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
  51 |         NSApp.mainMenu = AppMenus.make(for: browser)
  52 |         NSApp.activate(ignoringOtherApps: true)
@@ -106,7 +107,7 @@ Building for debugging...
  92 |         waitUntil("browser key window; canBecomeKey=\(window.canBecomeKey), active=\(NSApp.isActive)") { NSApp.keyWindow === window }
 
 [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[29/34] Compiling PhotoSelectTests FileTransferUITests.swift
+[30/34] Compiling PhotoSelectTests FileTransferUITests.swift
 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FileTransferUITests.swift:53:83: warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
  51 |         NSApp.mainMenu = AppMenus.make(for: browser)
  52 |         NSApp.activate(ignoringOtherApps: true)
@@ -124,7 +125,7 @@ Building for debugging...
  92 |         waitUntil("browser key window; canBecomeKey=\(window.canBecomeKey), active=\(NSApp.isActive)") { NSApp.keyWindow === window }
 
 [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[30/34] Compiling PhotoSelectTests FilesystemRenameTests.swift
+[31/34] Compiling PhotoSelectTests FilesystemRenameTests.swift
 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FileTransferUITests.swift:53:83: warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
  51 |         NSApp.mainMenu = AppMenus.make(for: browser)
  52 |         NSApp.activate(ignoringOtherApps: true)
@@ -142,7 +143,7 @@ Building for debugging...
  92 |         waitUntil("browser key window; canBecomeKey=\(window.canBecomeKey), active=\(NSApp.isActive)") { NSApp.keyWindow === window }
 
 [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[31/34] Compiling PhotoSelectTests FolderTreeTests.swift
+[32/34] Compiling PhotoSelectTests FolderTreeTests.swift
 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FileTransferUITests.swift:53:83: warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
  51 |         NSApp.mainMenu = AppMenus.make(for: browser)
  52 |         NSApp.activate(ignoringOtherApps: true)
@@ -160,18 +161,17 @@ Building for debugging...
  92 |         waitUntil("browser key window; canBecomeKey=\(window.canBecomeKey), active=\(NSApp.isActive)") { NSApp.keyWindow === window }
 
 [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[32/34] Emitting module PhotoSelectTests
 [33/40] Compiling PhotoSelectTests ImagePipelineTests.swift
 [34/40] Compiling PhotoSelectTests PhotoActionsTests.swift
 [35/40] Compiling PhotoSelectTests PhotoSelectTests.swift
 [36/40] Compiling PhotoSelectTests PhotoSortingTests.swift
 [37/40] Compiling PhotoSelectTests ViewerInteractionTests.swift
 [38/40] Compiling PhotoSelectTests WindowLayoutTests.swift
-[39/42] Compiling PhotoSelectPackageTests runner.swift
-[40/42] Emitting module PhotoSelectPackageTests
+[39/42] Emitting module PhotoSelectPackageTests
+[40/42] Compiling PhotoSelectPackageTests runner.swift
 [40/42] Write Objects.LinkFileList
 [41/42] Linking PhotoSelectPackageTests
-Build complete! (57.19s)
+Build complete! (52.07s)
 [1/3] Testing PhotoSelectTests.BrowserUITests/testTagBadgeReturnsAfterClosingAndRecreatingBrowser
 [2/3] Testing PhotoSelectTests.FileTransferUITests/testResponderCopyIncludesSelectedFolderPhotoAndDocument
 [3/3] Testing PhotoSelectTests.FileTransferUITests/testResponderPasteCopiesAndClearsStaleDestinationTagWhilePreservingOriginal
@@ -182,7 +182,7 @@ Build complete! (57.19s)
 [0/1] Planning build
 Building for debugging...
 [0/4] Write swift-version-7974D3F7F03D5E95.txt
-Build complete! (0.53s)
+Build complete! (0.24s)
 [1/24] Testing PhotoSelectTests.BatchRenameTests/testAppleDoubleMetadataIsNotTreatedAsARWPhoto
 [2/24] Testing PhotoSelectTests.BatchRenameTests/testChangedVolumeRefusesBeforeAnyRename
 [3/24] Testing PhotoSelectTests.BatchRenameTests/testCommittedRecoveryReplaysTagsIdempotentlyAcrossNameSwap
@@ -212,9 +212,9 @@ Build complete! (0.53s)
 ↳ Target Platform: arm64e-apple-macos14.0
 ✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
 Creating disposable filesystem image: ExFAT
-created: /Users/runner/work/_temp/js-filesystem-probe.qkSfSM/ExFAT.sparseimage
+created: /Users/runner/work/_temp/js-filesystem-probe.D0vtou/ExFAT.sparseimage
 /dev/disk33         	GUID_partition_scheme          	
-/dev/disk33s1       	Microsoft Basic Data           	/Users/runner/work/_temp/js-filesystem-probe.qkSfSM/mount-ExFAT
+/dev/disk33s1       	Microsoft Basic Data           	/Users/runner/work/_temp/js-filesystem-probe.D0vtou/mount-ExFAT
    File System Personality:   ExFAT
    Type (Bundle):             exfat
 COPY_METADATA_SOURCE_XATTR dev.photoselect.copy-test result=0 errno=0
@@ -228,13 +228,13 @@ COPY_METADATA_DIRECT dev.photoselect.copy-test=14/errno0 com.apple.ResourceFork=
 COPY_METADATA_PACK result=0 errno=0 dev.photoselect.copy-test=14/errno0 com.apple.ResourceFork=14/errno0
 COPY_FILE_IDS before=18446744073709551602 after=17 path=17 directoryBefore=7 directoryAfter=7
 COPY_UNLINK_OPEN result=0 errno=0
-["move": "NSPOSIXErrorDomain:45:The operation couldn’t be completed. Operation not supported", "volume": "mount-ExFAT", "collision": "NSPOSIXErrorDomain:17", "collisionPreserved": true, "api": "renamex-RENAME_EXCL", "capabilities": ["validInterfaceFlags": 2097151, "persistentFileIDs": false, "hardLinks": false, "formatFlags": 4206114, "interfaceFlags": 1051584, "exclusiveRename": false, "validFormatFlags": 16777215, "capabilitiesAvailable": true]]
-["capabilities": ["interfaceFlags": 1051584, "hardLinks": false, "formatFlags": 4206114, "validFormatFlags": 16777215, "exclusiveRename": false, "capabilitiesAvailable": true, "validInterfaceFlags": 2097151, "persistentFileIDs": false], "collision": "NSPOSIXErrorDomain:17", "collisionPreserved": true, "api": "renameatx-RENAME_EXCL", "volume": "mount-ExFAT", "move": "NSPOSIXErrorDomain:45:The operation couldn’t be completed. Operation not supported"]
-["collision": "NSPOSIXErrorDomain:17", "capabilities": ["persistentFileIDs": false, "formatFlags": 4206114, "interfaceFlags": 1051584, "validInterfaceFlags": 2097151, "capabilitiesAvailable": true, "validFormatFlags": 16777215, "exclusiveRename": false, "hardLinks": false], "collisionPreserved": true, "api": "link-unlink-diagnostic-only", "move": "NSPOSIXErrorDomain:45:The operation couldn’t be completed. Operation not supported", "volume": "mount-ExFAT"]
+["collision": "NSPOSIXErrorDomain:17", "move": "NSPOSIXErrorDomain:45:The operation couldn’t be completed. Operation not supported", "api": "renamex-RENAME_EXCL", "collisionPreserved": true, "volume": "mount-ExFAT", "capabilities": ["validInterfaceFlags": 2097151, "persistentFileIDs": false, "capabilitiesAvailable": true, "formatFlags": 4206114, "interfaceFlags": 1051584, "exclusiveRename": false, "validFormatFlags": 16777215, "hardLinks": false]]
+["api": "renameatx-RENAME_EXCL", "capabilities": ["persistentFileIDs": false, "hardLinks": false, "interfaceFlags": 1051584, "capabilitiesAvailable": true, "validFormatFlags": 16777215, "validInterfaceFlags": 2097151, "exclusiveRename": false, "formatFlags": 4206114], "collisionPreserved": true, "volume": "mount-ExFAT", "collision": "NSPOSIXErrorDomain:17", "move": "NSPOSIXErrorDomain:45:The operation couldn’t be completed. Operation not supported"]
+["capabilities": ["validFormatFlags": 16777215, "capabilitiesAvailable": true, "validInterfaceFlags": 2097151, "persistentFileIDs": false, "formatFlags": 4206114, "hardLinks": false, "exclusiveRename": false, "interfaceFlags": 1051584], "volume": "mount-ExFAT", "collisionPreserved": true, "move": "NSPOSIXErrorDomain:45:The operation couldn’t be completed. Operation not supported", "api": "link-unlink-diagnostic-only", "collision": "NSPOSIXErrorDomain:17"]
 [0/1] Planning build
 Building for debugging...
 [0/4] Write swift-version-7974D3F7F03D5E95.txt
-Build complete! (0.32s)
+Build complete! (0.28s)
 [1/13] Testing PhotoSelectTests.FilesystemRenameTests/testVolume14RealSonyFilesRenameWithoutChangingBytesOrUnselectedFiles
 [2/13] Testing PhotoSelectTests.FilesystemRenameTests/testVolumeCapabilityNoOverwriteAnd368ARWNamesPreserveBytesAndTags
 [3/13] Testing PhotoSelectTests.FilesystemRenameTests/testVolumeChangedSourceAndUnavailableVolumeNeverReportSuccess
@@ -253,16 +253,16 @@ Build complete! (0.32s)
 ↳ Target Platform: arm64e-apple-macos14.0
 ✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
 "disk33" ejected.
-created: /Users/runner/work/_temp/js-filesystem-probe.qkSfSM/ExFAT-copy.sparseimage
+created: /Users/runner/work/_temp/js-filesystem-probe.D0vtou/ExFAT-copy.sparseimage
 /dev/disk33         	GUID_partition_scheme          	
-/dev/disk33s1       	Microsoft Basic Data           	/Users/runner/work/_temp/js-filesystem-probe.qkSfSM/mount-ExFAT-copy
-created: /Users/runner/work/_temp/js-filesystem-probe.qkSfSM/ExFAT-peer.sparseimage
+/dev/disk33s1       	Microsoft Basic Data           	/Users/runner/work/_temp/js-filesystem-probe.D0vtou/mount-ExFAT-copy
+created: /Users/runner/work/_temp/js-filesystem-probe.D0vtou/ExFAT-peer.sparseimage
 /dev/disk34         	GUID_partition_scheme          	
-/dev/disk34s1       	Microsoft Basic Data           	/Users/runner/work/_temp/js-filesystem-probe.qkSfSM/mount-ExFAT-peer
+/dev/disk34s1       	Microsoft Basic Data           	/Users/runner/work/_temp/js-filesystem-probe.D0vtou/mount-ExFAT-peer
 [0/1] Planning build
 Building for debugging...
 [0/4] Write swift-version-7974D3F7F03D5E95.txt
-Build complete! (0.60s)
+Build complete! (0.36s)
 [1/33] Testing PhotoSelectTests.FileCopyTests/testAppleDoubleDestinationCompanionIsNotOverwritten
 [2/33] Testing PhotoSelectTests.FileCopyTests/testBatchesOfFourteenOneHundredAndOneThousandFiles
 [3/33] Testing PhotoSelectTests.FileCopyTests/testCancellationAfterFirstItemReportsRemainingSources
@@ -305,11 +305,11 @@ Verified photo and folder copies from APFS to ExFAT, ExFAT to APFS, and between 
 "disk34" ejected.
 "disk33" ejected.
 /dev/disk33         	GUID_partition_scheme          	
-/dev/disk33s1       	Microsoft Basic Data           	/Users/runner/work/_temp/js-filesystem-probe.qkSfSM/mount-ExFAT
+/dev/disk33s1       	Microsoft Basic Data           	/Users/runner/work/_temp/js-filesystem-probe.D0vtou/mount-ExFAT
 [0/1] Planning build
 Building for debugging...
 [0/4] Write swift-version-7974D3F7F03D5E95.txt
-Build complete! (0.36s)
+Build complete! (0.21s)
 [1/1] Testing PhotoSelectTests.FilesystemRenameTests/testVolumeContentIdentityRecovery
 ◇ Test run started.
 ↳ Testing Library Version: 1902
@@ -317,16 +317,16 @@ Build complete! (0.36s)
 ✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
 "disk33" ejected.
 Creating disposable filesystem image: APFS
-created: /Users/runner/work/_temp/js-filesystem-probe.qkSfSM/APFS.sparseimage
+created: /Users/runner/work/_temp/js-filesystem-probe.D0vtou/APFS.sparseimage
 /dev/disk33         	GUID_partition_scheme          	
 /dev/disk33s1       	Apple_APFS                     	
 /dev/disk34         	EF57347C-0000-11AA-AA11-0030654	
-/dev/disk34s1       	41504653-0000-11AA-AA11-0030654	/Users/runner/work/_temp/js-filesystem-probe.qkSfSM/mount-APFS
+/dev/disk34s1       	41504653-0000-11AA-AA11-0030654	/Users/runner/work/_temp/js-filesystem-probe.D0vtou/mount-APFS
    File System Personality:   APFS
    Type (Bundle):             apfs
-["capabilities": ["hardLinks": true, "formatFlags": 10186463, "persistentFileIDs": true, "exclusiveRename": true, "interfaceFlags": 28274631, "validFormatFlags": 134217727, "validInterfaceFlags": 33554431, "capabilitiesAvailable": true], "api": "renamex-RENAME_EXCL", "collisionPreserved": true, "bytesPreserved": true, "volume": "mount-APFS", "identityStable": true, "move": "success", "collision": "NSPOSIXErrorDomain:17"]
-["volume": "mount-APFS", "collisionPreserved": true, "api": "renameatx-RENAME_EXCL", "identityStable": true, "bytesPreserved": true, "collision": "NSPOSIXErrorDomain:17", "move": "success", "capabilities": ["validFormatFlags": 134217727, "capabilitiesAvailable": true, "interfaceFlags": 28274631, "hardLinks": true, "exclusiveRename": true, "validInterfaceFlags": 33554431, "formatFlags": 10186463, "persistentFileIDs": true]]
-["capabilities": ["hardLinks": true, "formatFlags": 10186463, "exclusiveRename": true, "validInterfaceFlags": 33554431, "validFormatFlags": 134217727, "capabilitiesAvailable": true, "persistentFileIDs": true, "interfaceFlags": 28274631], "collision": "NSPOSIXErrorDomain:17", "collisionPreserved": true, "volume": "mount-APFS", "api": "link-unlink-diagnostic-only", "move": "success", "identityStable": true, "bytesPreserved": true]
+["api": "renamex-RENAME_EXCL", "capabilities": ["interfaceFlags": 28274631, "validInterfaceFlags": 33554431, "capabilitiesAvailable": true, "formatFlags": 10186463, "validFormatFlags": 134217727, "persistentFileIDs": true, "hardLinks": true, "exclusiveRename": true], "move": "success", "volume": "mount-APFS", "bytesPreserved": true, "identityStable": true, "collisionPreserved": true, "collision": "NSPOSIXErrorDomain:17"]
+["move": "success", "api": "renameatx-RENAME_EXCL", "bytesPreserved": true, "capabilities": ["formatFlags": 10186463, "capabilitiesAvailable": true, "interfaceFlags": 28274631, "validFormatFlags": 134217727, "hardLinks": true, "validInterfaceFlags": 33554431, "exclusiveRename": true, "persistentFileIDs": true], "collision": "NSPOSIXErrorDomain:17", "volume": "mount-APFS", "identityStable": true, "collisionPreserved": true]
+["capabilities": ["validFormatFlags": 134217727, "validInterfaceFlags": 33554431, "hardLinks": true, "interfaceFlags": 28274631, "exclusiveRename": true, "capabilitiesAvailable": true, "persistentFileIDs": true, "formatFlags": 10186463], "api": "link-unlink-diagnostic-only", "volume": "mount-APFS", "bytesPreserved": true, "move": "success", "collision": "NSPOSIXErrorDomain:17", "identityStable": true, "collisionPreserved": true]
 [0/1] Planning build
 Building for debugging...
 [0/4] Write swift-version-7974D3F7F03D5E95.txt
@@ -351,7 +351,7 @@ Build complete! (0.19s)
 [0/1] Planning build
 Building for debugging...
 [0/4] Write swift-version-7974D3F7F03D5E95.txt
-Build complete! (0.20s)
+Build complete! (0.23s)
 [1/33] Testing PhotoSelectTests.FileCopyTests/testAppleDoubleDestinationCompanionIsNotOverwritten
 [2/33] Testing PhotoSelectTests.FileCopyTests/testBatchesOfFourteenOneHundredAndOneThousandFiles
 [3/33] Testing PhotoSelectTests.FileCopyTests/testCancellationAfterFirstItemReportsRemainingSources
@@ -392,18 +392,18 @@ Build complete! (0.20s)
 Verified 33 file copy checks against the mounted target volume, including reverse copy
 "disk33" ejected.
 Creating disposable filesystem image: HFS+
-created: /Users/runner/work/_temp/js-filesystem-probe.qkSfSM/HFSplus.sparseimage
+created: /Users/runner/work/_temp/js-filesystem-probe.D0vtou/HFSplus.sparseimage
 /dev/disk33         	GUID_partition_scheme          	
-/dev/disk33s1       	Apple_HFS                      	/Users/runner/work/_temp/js-filesystem-probe.qkSfSM/mount-HFSplus
+/dev/disk33s1       	Apple_HFS                      	/Users/runner/work/_temp/js-filesystem-probe.D0vtou/mount-HFSplus
    File System Personality:   HFS+
    Type (Bundle):             hfs
-["move": "success", "collision": "NSPOSIXErrorDomain:17", "capabilities": ["validInterfaceFlags": 2654207, "interfaceFlags": 2650079, "persistentFileIDs": true, "formatFlags": 1928847, "capabilitiesAvailable": true, "exclusiveRename": true, "validFormatFlags": 8224767, "hardLinks": true], "api": "renamex-RENAME_EXCL", "identityStable": true, "collisionPreserved": true, "volume": "mount-HFSplus", "bytesPreserved": true]
-["collision": "NSPOSIXErrorDomain:17", "capabilities": ["persistentFileIDs": true, "validFormatFlags": 8224767, "validInterfaceFlags": 2654207, "formatFlags": 1928847, "exclusiveRename": true, "interfaceFlags": 2650079, "capabilitiesAvailable": true, "hardLinks": true], "move": "success", "bytesPreserved": true, "api": "renameatx-RENAME_EXCL", "identityStable": true, "collisionPreserved": true, "volume": "mount-HFSplus"]
-["collisionPreserved": true, "collision": "NSPOSIXErrorDomain:17", "identityStable": true, "move": "success", "volume": "mount-HFSplus", "capabilities": ["validFormatFlags": 8224767, "interfaceFlags": 2650079, "formatFlags": 1928847, "exclusiveRename": true, "capabilitiesAvailable": true, "persistentFileIDs": true, "hardLinks": true, "validInterfaceFlags": 2654207], "bytesPreserved": true, "api": "link-unlink-diagnostic-only"]
+["collisionPreserved": true, "bytesPreserved": true, "volume": "mount-HFSplus", "api": "renamex-RENAME_EXCL", "capabilities": ["hardLinks": true, "formatFlags": 1928847, "validFormatFlags": 8224767, "capabilitiesAvailable": true, "persistentFileIDs": true, "exclusiveRename": true, "interfaceFlags": 2650079, "validInterfaceFlags": 2654207], "collision": "NSPOSIXErrorDomain:17", "move": "success", "identityStable": true]
+["capabilities": ["persistentFileIDs": true, "hardLinks": true, "interfaceFlags": 2650079, "exclusiveRename": true, "formatFlags": 1928847, "validFormatFlags": 8224767, "validInterfaceFlags": 2654207, "capabilitiesAvailable": true], "bytesPreserved": true, "api": "renameatx-RENAME_EXCL", "move": "success", "collision": "NSPOSIXErrorDomain:17", "volume": "mount-HFSplus", "identityStable": true, "collisionPreserved": true]
+["collisionPreserved": true, "bytesPreserved": true, "api": "link-unlink-diagnostic-only", "collision": "NSPOSIXErrorDomain:17", "identityStable": true, "capabilities": ["formatFlags": 1928847, "hardLinks": true, "interfaceFlags": 2650079, "validInterfaceFlags": 2654207, "exclusiveRename": true, "persistentFileIDs": true, "validFormatFlags": 8224767, "capabilitiesAvailable": true], "move": "success", "volume": "mount-HFSplus"]
 [0/1] Planning build
 Building for debugging...
 [0/4] Write swift-version-7974D3F7F03D5E95.txt
-Build complete! (0.22s)
+Build complete! (0.19s)
 [1/13] Testing PhotoSelectTests.FilesystemRenameTests/testVolume14RealSonyFilesRenameWithoutChangingBytesOrUnselectedFiles
 [2/13] Testing PhotoSelectTests.FilesystemRenameTests/testVolumeCapabilityNoOverwriteAnd368ARWNamesPreserveBytesAndTags
 [3/13] Testing PhotoSelectTests.FilesystemRenameTests/testVolumeChangedSourceAndUnavailableVolumeNeverReportSuccess
@@ -424,7 +424,7 @@ Build complete! (0.22s)
 [0/1] Planning build
 Building for debugging...
 [0/4] Write swift-version-7974D3F7F03D5E95.txt
-Build complete! (0.20s)
+Build complete! (0.18s)
 [1/33] Testing PhotoSelectTests.FileCopyTests/testAppleDoubleDestinationCompanionIsNotOverwritten
 [2/33] Testing PhotoSelectTests.FileCopyTests/testBatchesOfFourteenOneHundredAndOneThousandFiles
 [3/33] Testing PhotoSelectTests.FileCopyTests/testCancellationAfterFirstItemReportsRemainingSources
@@ -470,7 +470,7 @@ Build version 17F113
 [0/1] Planning build
 Building for debugging...
 [0/4] Write swift-version-7974D3F7F03D5E95.txt
-Build complete! (0.24s)
+Build complete! (0.27s)
 [1/186] Testing PhotoSelectTests.BatchRenameTests/testAppleDoubleMetadataIsNotTreatedAsARWPhoto
 [2/186] Testing PhotoSelectTests.BatchRenameTests/testChangedVolumeRefusesBeforeAnyRename
 [3/186] Testing PhotoSelectTests.BatchRenameTests/testCommittedRecoveryReplaysTagsIdempotentlyAcrossNameSwap
@@ -657,24 +657,503 @@ Build complete! (0.24s)
 [184/186] Testing PhotoSelectTests.WindowLayoutTests/testPhotoGridGetsMostWidthAndPreviewHasBoundedSize
 [185/186] Testing PhotoSelectTests.WindowLayoutTests/testUserSidebarWidthCanGrowAndSurvivesResize
 [186/186] Testing PhotoSelectTests.WindowLayoutTests/testViewerFillsVisibleAreaAndScreenNotificationsDoNotShrinkIt
-Test Suite 'Selected tests' started at 2026-12-15 01:59:55.697.
-Test Suite 'PhotoSelectPackageTests.xctest' started at 2026-12-15 01:59:55.699.
-Test Suite 'FilesystemRenameTests' started at 2026-12-15 01:59:55.699.
-Test Case '-[PhotoSelectTests.FilesystemRenameTests testVolumeCustomSortRestoresVerifiedFilesAfterRenameAddDeleteAndReplacement]' started.
-/Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FilesystemRenameTests.swift:249: error: -[PhotoSelectTests.FilesystemRenameTests testVolumeCustomSortRestoresVerifiedFilesAfterRenameAddDeleteAndReplacement] : XCTAssertNotNil failed
-/Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FilesystemRenameTests.swift:253: error: -[PhotoSelectTests.FilesystemRenameTests testVolumeCustomSortRestoresVerifiedFilesAfterRenameAddDeleteAndReplacement] : XCTAssertEqual failed: ("Optional(["E.ARW", "C.ARW", "B.ARW", "D.ARW", "A.ARW"])") is not equal to ("Optional(["A.ARW", "D.ARW", "B.ARW", "C.ARW", "E.ARW"])")
-/Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FilesystemRenameTests.swift:268: error: -[PhotoSelectTests.FilesystemRenameTests testVolumeCustomSortRestoresVerifiedFilesAfterRenameAddDeleteAndReplacement] : XCTAssertEqual failed: ("Optional(["Wedding_0005.ARW", "Wedding_0004.ARW", "Wedding_0003.ARW", "Wedding_0002.ARW", "Wedding_0001.ARW"])") is not equal to ("Optional(["Wedding_0001.ARW", "Wedding_0002.ARW", "Wedding_0003.ARW", "Wedding_0004.ARW", "Wedding_0005.ARW"])")
-/Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FilesystemRenameTests.swift:274: error: -[PhotoSelectTests.FilesystemRenameTests testVolumeCustomSortRestoresVerifiedFilesAfterRenameAddDeleteAndReplacement] : XCTAssertEqual failed: ("Optional(["Wedding_0005.ARW", "Wedding_0004.ARW", "Wedding_0003.ARW", "Wedding_0001.ARW", "00.ARW"])") is not equal to ("Optional(["Wedding_0001.ARW", "Wedding_0003.ARW", "Wedding_0004.ARW", "Wedding_0005.ARW", "00.ARW"])")
-/Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FilesystemRenameTests.swift:276: error: -[PhotoSelectTests.FilesystemRenameTests testVolumeCustomSortRestoresVerifiedFilesAfterRenameAddDeleteAndReplacement] : XCTAssertEqual failed: ("Optional(["Wedding_0005.ARW", "Wedding_0004.ARW", "Wedding_0003.ARW", "00.ARW", "Wedding_0001.ARW"])") is not equal to ("Optional(["Wedding_0003.ARW", "Wedding_0004.ARW", "Wedding_0005.ARW", "00.ARW", "Wedding_0001.ARW"])")
-Test Case '-[PhotoSelectTests.FilesystemRenameTests testVolumeCustomSortRestoresVerifiedFilesAfterRenameAddDeleteAndReplacement]' failed (0.145 seconds).
-Test Suite 'FilesystemRenameTests' failed at 2026-12-15 01:59:55.844.
-	 Executed 1 test, with 5 failures (0 unexpected) in 0.145 (0.145) seconds
-Test Suite 'PhotoSelectPackageTests.xctest' failed at 2026-12-15 01:59:55.844.
-	 Executed 1 test, with 5 failures (0 unexpected) in 0.145 (0.145) seconds
-Test Suite 'Selected tests' failed at 2026-12-15 01:59:55.844.
-	 Executed 1 test, with 5 failures (0 unexpected) in 0.145 (0.147) seconds
-
 ◇ Test run started.
 ↳ Testing Library Version: 1902
 ↳ Target Platform: arm64e-apple-macos14.0
-✔ Test run with 0 tests in 0 suites passed after 0.003 seconds.
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+2/5 Apple Silicon Release 앱 빌드
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project PhotoSelect.xcodeproj -scheme PhotoSelect -configuration Release -destination generic/platform=macOS -derivedDataPath /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=1.0.0 CURRENT_PROJECT_VERSION=131 build
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    CURRENT_PROJECT_VERSION = 131
+    MARKETING_VERSION = 1.0.0
+    ONLY_ACTIVE_ARCH = NO
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'PhotoSelect' in project 'PhotoSelect' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: ac1918b39e6807b6e38f071f16e55ba1
+Build description path: /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/XCBuildData/ac1918b39e6807b6e38f071f16e55ba1.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter/PhotoSelect.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -o /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter/PhotoSelect.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products
+
+CreateBuildDirectory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter/PhotoSelect.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect-7c4218464027a64e6efb1eb5d462cece-VFS/all-product-headers.yaml
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter/PhotoSelect.xcodeproj
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect-7c4218464027a64e6efb1eb5d462cece-VFS/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter/PhotoSelect.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release
+
+CreateBuildDirectory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter/PhotoSelect.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter/PhotoSelect.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Release
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter/PhotoSelect.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Release
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Script-00000000000000000000000E.sh (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Script-00000000000000000000000E.sh
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect_const_extract_protocols.json (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-OutputFileMap.json (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.SwiftFileList (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.SwiftConstValuesFileList (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.LinkFileList (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S.hmap (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S.DependencyStaticMetadataFileList (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S.DependencyMetadataFileList (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-project-headers.hmap (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-own-target-headers.hmap (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-generated-files.hmap (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-all-target-headers.hmap (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-all-non-framework-target-headers.hmap (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    write-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/Resources (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    /bin/mkdir -p /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/Resources
+
+MkDir /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/MacOS (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    /bin/mkdir -p /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/MacOS
+
+MkDir /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    /bin/mkdir -p /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents
+
+MkDir /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    /bin/mkdir -p /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app
+
+ProcessInfoPlistFile /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/Info.plist /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Resources/Info.plist (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-infoPlistUtility /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/PkgInfo -expandbuildsettings -platform macosx -o /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/Info.plist
+
+SwiftDriver PhotoSelect normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotoSelect -O @/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release -F /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -output-file-map /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-generated-files.hmap -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-own-target-headers.hmap -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-project-headers.hmap -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/include -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-Swift.h -working-directory /Users/runner/work/Mac-photoselecter/Mac-photoselecter -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/DeveloperToolsSupport-39HPVVKC7LJ238IUGCCCMEG1G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/ptrcheck-ATUK3983T84DXDP6FJAHYHY83.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/SwiftShims-2FTW1EZ45VVQSA4A1OG3161X3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_Builtin_stddef-3FTWYS0CZ3PZNLBL689MVZ6S5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/ptrauth-942RWW9CZM2JOWB7I60TLODWJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_Builtin_float-3NGES9G75FOXCZTBEE14QV17M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_Builtin_stdarg-EKZF486HQO6BN4TG271YT6M0N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_AvailabilityInternal-E0PTGBREF9TJMIGIS37PVCRVI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_Builtin_stdbool-C4772TM3SL18CACEWP2C2KDT8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_SwiftConcurrencyShims-4BEJMOVTQ9P3K66MDX80S2HFA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_DarwinFoundation1-58AZ62OSBTYGEOJ9N82I5C2RV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_Builtin_limits-67FHJMUYMTI9FJAYDZDDV7ZEP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_DarwinFoundation2-3SEW286CR7EZWXTW8MM5T2QAJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/sys_types-9KF0PIBOS6N4DSY5LG261AJ5D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_Builtin_stdint-22AQN3LCIVWAX089TXAKKWMIC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_Builtin_tgmath-E5ZOR6G9PS0SPL2GHT01SRSUY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/OpenGL-5LM4ARE9BJ03MHY10XGU3VD7X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_Builtin_stdatomic-7HB9BFHYDZ400K7FBTVIOLS0I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_Builtin_intrinsics-3QB2T038PVWON39IHHSHJYCN8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_DarwinFoundation3-2P9TXTNWA5UL5WKVCOS6WU9ZR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/libDER-C49UYOECX1X50PZ1OCOCGT4QA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/_Builtin_inttypes-2CG51MKXUVQUM71GQ6P05UFH9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Darwin-1GD7X56EMXRBDQ03D0J3YUNQW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/simd-FRM0JDZEEVLUWE1R0VBOWC3V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Spatial-EW7TLPA6FDJZUTF9N63JNEH7Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/libkern-CXQ8VYC2LXE0F0YPRNB7GELLI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/MachO-7KY3Z5QQWT0IZMRPDSBGX7Y85.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/CUPS-A3EU36YUKW7NP057G8BHN9Z95.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/launch-5ZLJXGBWNYCGDHYD8EMBDUQK5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/ObjectiveC-E9GXSY05A5OOOGM9C66OBC1EE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/os_object-5TWG1E2P4D4SQ3U0S3MAIKNLU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/os_workgroup-DFAEUZQI8A7LJ5P35RSJ8FL4Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Dispatch-ECMXVX12ESRRIOQ8IWN5CP0BV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/XPC-R6N9TPJUWB659WKWB2JOD3LJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/CoreFoundation-2T7FBX5U5NIVZEXY5P2GJ7GDS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/os-ONGT7LVRBJM81010IGPNG8QX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/ColorSync-6OXJ5LYI40E7W2QDMLZW5I9ST.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/IOKit-7798M3TPTZTSSY5ZPFURNEAQN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Security-8JSGNST5J2O1BEMDGZJD37T15.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/CFNetwork-6Z6314VABXELCTSF07WQAB382.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/CoreGraphics-9YJF18EK5EA36AYW47YFFLCJ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/DiskArbitration-1THYCGCFHFDR0XLBJDLI26YBQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/CoreServices-EN8DTWKS5LPPDNVW3O434WF2E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/ImageIO-2IZOMZW1POIN9LZRRGHTYKTZ3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/CoreText-A074YF0BB4U641MEPPV1KRVN3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Foundation-84VRDDMG3IFH2SMX0QU6RRASY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/LocalAuthentication-6E8D58DR5GQ6MFMV3SR62Z26P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/CoreTransferable-BQYROX65FWY6EXA5I9GATYM0N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Accessibility-CXN2M79KM49UB3V4BLUODK44G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/CoreData-4WX9Y1R3D3KTMCLZI2UNBLR08.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/DataDetection-79GI2PIBJJ6MO3NX1RRX9KHXS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/UniformTypeIdentifiers-1ZMWSVZUV4X0DKLYUP7W9UEG2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/OSLog-5231I9A7VQ84WCJVW3F4P6PJ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/ApplicationServices-5QYP4O9GJD51RWLSJQ8T829LK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Symbols-36LXGRHI8NKJE3T9T6808YPD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/IOSurface-4FIT2KODS9P5F5V29MZRYHBQO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Metal-UVK8DD7QV24CEQHCV6AD53R9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/CoreVideo-7VJHQIYSEL1EYCMQVPQ5BVK2S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/QuartzCore-4HZI7KSDI2NTHKW40B4GIUAH7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/CoreImage-EXCIISCNOKZXI6YKOSNA6CG5A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/SwiftUICore-E5T4EW5NUHO6369CHPJWUG1R1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/AppKit-9I02AF1B16BUF1NL8598PEHYJ.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PhotoSelect (in target 'PhotoSelect' from project 'PhotoSelect')
+
+EmitSwiftModule normal arm64 (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 Compiling\ BatchRenameWindow.swift,\ FileCopy.swift,\ FileTransferUI.swift,\ CustomSort.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/BatchRenameWindow.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/FileCopy.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/FileTransferUI.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/CustomSort.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/BatchRenameWindow.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/FileCopy.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/FileTransferUI.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/CustomSort.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 Compiling\ App.swift,\ Browser.swift,\ ImagePipeline.swift,\ PhotoModel.swift,\ Viewer.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/App.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/Browser.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/ImagePipeline.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/PhotoModel.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/Viewer.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/App.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/Browser.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/ImagePipeline.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/PhotoModel.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/Viewer.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 Compiling\ PhotoActions.swift,\ FolderTree.swift,\ EmbeddedPreview.swift,\ PhotoSorting.swift,\ BatchRename.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/PhotoActions.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/FolderTree.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/EmbeddedPreview.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/PhotoSorting.swift /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/BatchRename.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/PhotoActions.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/FolderTree.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/EmbeddedPreview.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/PhotoSorting.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/Sources/PhotoSelect/BatchRename.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PhotoSelect (in target 'PhotoSelect' from project 'PhotoSelect')
+
+SwiftDriver\ Compilation\ Requirements PhotoSelect normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotoSelect -O @/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release -F /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -output-file-map /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-generated-files.hmap -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-own-target-headers.hmap -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-project-headers.hmap -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/include -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-Swift.h -working-directory /Users/runner/work/Mac-photoselecter/Mac-photoselecter -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling BatchRenameWindow.swift, FileCopy.swift, FileTransferUI.swift, CustomSort.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources/PhotoSelect-Swift.h /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-Swift.h (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-Swift.h -o /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources/PhotoSelect-Swift.h
+
+Copy /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/PhotoSelect.swiftmodule/arm64-apple-macos.swiftmodule /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.swiftmodule (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.swiftmodule /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/PhotoSelect.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/PhotoSelect.swiftmodule/arm64-apple-macos.swiftdoc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.swiftdoc (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.swiftdoc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/PhotoSelect.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/PhotoSelect.swiftmodule/arm64-apple-macos.abi.json /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.abi.json (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.abi.json /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/PhotoSelect.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/PhotoSelect.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.swiftsourceinfo (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.swiftsourceinfo /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/PhotoSelect.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling App.swift, Browser.swift, ImagePipeline.swift, PhotoModel.swift, Viewer.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PhotoActions.swift, FolderTree.swift, EmbeddedPreview.swift, PhotoSorting.swift, BatchRename.swift (in target 'PhotoSelect' from project 'PhotoSelect')
+
+SwiftDriver\ Compilation PhotoSelect normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotoSelect -O @/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release -F /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -output-file-map /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-generated-files.hmap -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-own-target-headers.hmap -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S-project-headers.hmap -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/include -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-Swift.h -working-directory /Users/runner/work/Mac-photoselecter/Mac-photoselecter -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/MacOS/PhotoSelect normal (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -Os -L/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Release -L/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release -F/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Release -F/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release -filelist /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -object_path_lto -Xlinker /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect.swiftmodule @/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/PhotoSelect-linker-args.resp -o /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/MacOS/PhotoSelect
+
+PhaseScriptExecution Build\ App\ Icon /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Script-00000000000000000000000E.sh (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    /bin/sh -c /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Script-00000000000000000000000E.sh
+App icon: 정광이 골든리트리버 (16–1024 pixels)
+
+ExtractAppIntentsMetadata (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.p6MorL/Metal.xctoolchain --module-name PhotoSelect --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk --xcode-version 17F113 --platform-family macOS --deployment-target 13.0 --bundle-identifier dev.photoselect.app --output /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/Resources --target-triple arm64-apple-macos13.0 --binary-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/MacOS/PhotoSelect --dependency-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S_dependency_info.dat --stringsdata-file /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.SwiftFileList --metadata-file-list /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/J♡S.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/Objects-normal/arm64/J♡S.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-15 02:11:27.422 appintentsmetadataprocessor[17542:52580] Starting appintentsmetadataprocessor export
+2026-12-15 02:11:27.451 appintentsmetadataprocessor[17542:52580] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/MacOS/PhotoSelect --scan-folder /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/Frameworks --scan-folder /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/PlugIns --scan-folder /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/Library/SystemExtensions --scan-folder /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/Extensions --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.p6MorL/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Intermediates.noindex/PhotoSelect.build/Release/PhotoSelect.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+RegisterExecutionPolicyException /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app
+
+Validate /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    builtin-validationUtility /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    /usr/bin/touch -c /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app
+
+RegisterWithLaunchServices /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app (in target 'PhotoSelect' from project 'PhotoSelect')
+    cd /Users/runner/work/Mac-photoselecter/Mac-photoselecter
+    /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/DerivedData/Build/Products/Release/J♡S.app
+
+** BUILD SUCCEEDED **
+
+앱 이름 및 공식 커플 사진 아이콘 확인: J♡S
+3/5 로컬 테스트용 앱 서명 및 검증
+/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/image/J♡S.app: replacing existing signature
+/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/image/J♡S.app: valid on disk
+/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/image/J♡S.app: satisfies its Designated Requirement
+4/5 DMG 생성 및 내부 앱 검증
+created: /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/artifacts/J-S-1.0.0-131-arm64.dmg
+Checksumming Protective Master Boot Record (MBR : 0)…
+Protective Master Boot Record (MBR :: verified   CRC32 $CD366B41
+Checksumming GPT Header (Primary GPT Header : 1)…
+ GPT Header (Primary GPT Header : 1): verified   CRC32 $C416C4D6
+Checksumming GPT Partition Data (Primary GPT Table : 2)…
+GPT Partition Data (Primary GPT Tabl: verified   CRC32 $1E0D1335
+Checksumming  (Apple_Free : 3)…
+                    (Apple_Free : 3): verified   CRC32 $00000000
+Checksumming disk image (Apple_HFS : 4)…
+          disk image (Apple_HFS : 4): verified   CRC32 $8DDCF3E3
+Checksumming  (Apple_Free : 5)…
+                    (Apple_Free : 5): verified   CRC32 $00000000
+Checksumming GPT Partition Data (Backup GPT Table : 6)…
+GPT Partition Data (Backup GPT Table: verified   CRC32 $1E0D1335
+Checksumming GPT Header (Backup GPT Header : 7)…
+  GPT Header (Backup GPT Header : 7): verified   CRC32 $A05D19C6
+verified   CRC32 $C553C903
+hdiutil: verify: checksum of "/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/artifacts/J-S-1.0.0-131-arm64.dmg" is VALID
+expected   CRC32 $C553C903
+/dev/disk33         	GUID_partition_scheme          	
+/dev/disk33s1       	Apple_HFS                      	/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/mount
+/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/mount/J♡S.app: valid on disk
+/Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/package.qvYHI2eQ/mount/J♡S.app: satisfies its Designated Requirement
+"disk33" ejected.
+5/5 체크섬 생성 및 결과 저장
+J-S-1.0.0-131-arm64.dmg: OK
+완료: /Users/runner/work/Mac-photoselecter/Mac-photoselecter/dist/J-S-1.0.0-131-arm64/J-S-1.0.0-131-arm64.dmg
+설치 이미지를 열고 J♡S.app을 Applications로 끌어 넣으세요.
+이 결과물은 Developer ID 서명 및 Apple 공증이 없는 개인 테스트용입니다.
+Building for production...
+[0/9] Write sources
+[1/9] /Users/runner/work/Mac-photoselecter/Mac-photoselecter/.build/arm64-apple-macosx/release/PhotoSelectPackageTests.derived/runner.swift
+[2/9] Write sources
+[4/9] Write swift-version-7974D3F7F03D5E95.txt
+[6/10] Compiling PhotoSelect App.swift
+[6/10] Write Objects.LinkFileList
+[7/10] Linking PhotoSelect
+[9/11] Compiling PhotoSelectTests BatchRenameTests.swift
+/Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FileTransferUITests.swift:53:83: warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
+ 51 |         NSApp.mainMenu = AppMenus.make(for: browser)
+ 52 |         NSApp.activate(ignoringOtherApps: true)
+ 53 |         _ = NSRunningApplication.current.activate(options: [.activateAllWindows, .activateIgnoringOtherApps])
+    |                                                                                   `- warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
+ 54 |         window.makeKeyAndOrderFront(nil); window.makeKey()
+ 55 |         waitUntil("browser key window; canBecomeKey=\(window.canBecomeKey), active=\(NSApp.isActive)") { NSApp.keyWindow === window }
+
+/Users/runner/work/Mac-photoselecter/Mac-photoselecter/Tests/PhotoSelectTests/FileTransferUITests.swift:90:83: warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
+ 88 |         NSApp.mainMenu = AppMenus.make(for: browser)
+ 89 |         NSApp.activate(ignoringOtherApps: true)
+ 90 |         _ = NSRunningApplication.current.activate(options: [.activateAllWindows, .activateIgnoringOtherApps])
+    |                                                                                   `- warning: 'activateIgnoringOtherApps' was deprecated in macOS 14.0: ignoringOtherApps is deprecated in macOS 14 and will have no effect. [#DeprecatedDeclaration]
+ 91 |         window.makeKeyAndOrderFront(nil); window.makeKey()
+ 92 |         waitUntil("browser key window; canBecomeKey=\(window.canBecomeKey), active=\(NSApp.isActive)") { NSApp.keyWindow === window }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[10/12] Compiling PhotoSelectPackageTests runner.swift
+[10/12] Write Objects.LinkFileList
+[11/12] Linking PhotoSelectPackageTests
+Build complete! (82.09s)
+[1/4] Testing PhotoSelectTests.BrowserUITests/testRealA7M4NavigationBenchmark
+[2/4] Testing PhotoSelectTests.BrowserUITests/testRealA7M4PreviewStaysIdenticalDuringHeldZoomAndCachedNavigation
+[3/4] Testing PhotoSelectTests.ImagePipelineTests/testRealSonyA7M3PortraitAdobeRGBPreviewIsStableAndHonest
+[4/4] Testing PhotoSelectTests.ImagePipelineTests/testRealSonyA7M4FullSizeCameraJPEGIsStableAndColorManaged
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+[0/1] Planning build
+Building for production...
+[0/3] Write swift-version-7974D3F7F03D5E95.txt
+Build complete! (0.21s)
+[1/1] Testing PhotoSelectTests.BrowserUITests/testMultiSelectionThreeThousandMarqueeOffscreenAndAutoScrollPerformance
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

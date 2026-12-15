@@ -1,8 +1,8 @@
 {
   "customOrderPreservedAfterReconnect" : true,
-  "folder" : "\/Users\/runner\/work\/_temp\/js-filesystem-probe.qkSfSM\/mount-ExFAT\/J-S-filesystem-test-36326FF6-CC8B-4D3D-A642-4CE436035D87",
-  "journal" : "\/var\/folders\/jn\/h2s6tv791h76hrvb66f711gm0000gn\/T\/J-S-filesystem-test-E07B1A4B-206A-4378-A894-249E9061BA37\/journals\/B9C79A3C-47D6-486F-8DCA-91B6484DBCF1.json",
-  "metadata" : "\/var\/folders\/jn\/h2s6tv791h76hrvb66f711gm0000gn\/T\/J-S-filesystem-test-E07B1A4B-206A-4378-A894-249E9061BA37",
+  "folder" : "\/Users\/runner\/work\/_temp\/js-filesystem-probe.D0vtou\/mount-ExFAT\/J-S-filesystem-test-D2C0BAD1-2A28-44FF-BA68-78FFA15A0511",
+  "journal" : "\/var\/folders\/jn\/h2s6tv791h76hrvb66f711gm0000gn\/T\/J-S-filesystem-test-A752D775-4FCB-4B87-841F-DC74B75B9229\/journals\/910F51D5-1D1A-43C7-8E72-23444154186F.json",
+  "metadata" : "\/var\/folders\/jn\/h2s6tv791h76hrvb66f711gm0000gn\/T\/J-S-filesystem-test-A752D775-4FCB-4B87-841F-DC74B75B9229",
   "originalNamesBytesAndTagsPreserved" : true,
   "physicalDevice" : false,
   "recoveredAfterReconnect" : true
