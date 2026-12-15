@@ -156,7 +156,7 @@ final class CustomSortStore {
                           record.verifyContent(of: entry) else { return nil }
                     return record
                 }
-                if records != saved { try write(records, folder: folder) }
+                if records.count == retained.count + appended.count, records != saved { try write(records, folder: folder) }
             }
             return retained.map(\.name) + CustomPhotoOrder.names(appended)
         }
@@ -186,6 +186,8 @@ final class CustomSortStore {
                         }
                         return record.verifyContent(of: entry) ? record : nil
                     }
+                    // Never replace a complete order with a partially readable selection.
+                    guard records.count == names.count else { throw CocoaError(.fileReadUnknown) }
                     try self.write(records, folder: folder)
                 }
             }
