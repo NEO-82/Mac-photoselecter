@@ -1,734 +1,734 @@
 {
   "architecture" : "arm64",
   "cacheBudgetBytes" : 939524096,
-  "cacheHitApplyMaxMs" : 17.179333333160685,
-  "configuration" : "Release",
+  "cacheHitApplyMaxMs" : 54.271874999926695,
+  "configuration" : "Debug",
   "drawnFrames" : 108,
   "emptyDrawsAfterFirstImage" : 0,
-  "firstFolderToImageMs" : 1887.8871666668147,
+  "firstFolderToImageMs" : 7216.5307916667416,
   "fixture" : "12 distinct paths hard-linked to one real Sony A7M4 file; same pixel contents",
   "limitation" : "macOS CI; warm OS file cache; draw callback timing, not GPU presentation or a physical user SSD comparison",
   "navigationRequests" : [
     {
       "cacheHit" : 0,
       "index" : 0,
-      "requestToApplyMs" : 806.59362500000498
+      "requestToApplyMs" : 5231.8722916667184
     },
     {
       "cacheHit" : 1,
       "index" : 1,
-      "requestToApplyMs" : 7.121541666720077
+      "requestToApplyMs" : 4.4102499999780775
     },
     {
       "cacheHit" : 1,
       "index" : 2,
-      "requestToApplyMs" : 2.38983333338183
+      "requestToApplyMs" : 11.46570833327587
     },
     {
       "cacheHit" : 0,
       "index" : 3,
-      "requestToApplyMs" : 788.11233333340169
+      "requestToApplyMs" : 787.37404166668057
     },
     {
       "cacheHit" : 1,
       "index" : 4,
-      "requestToApplyMs" : 4.1431249999277497
-    },
-    {
-      "cacheHit" : 1,
-      "index" : 5,
-      "requestToApplyMs" : 1.9846249999773136
+      "requestToApplyMs" : 10.363874999939071
     },
     {
       "cacheHit" : 0,
-      "index" : 6,
-      "requestToApplyMs" : 2387.655708333341
+      "index" : 5,
+      "requestToApplyMs" : 2187.0244166666453
     },
     {
       "cacheHit" : 1,
+      "index" : 6,
+      "requestToApplyMs" : 54.271874999926695
+    },
+    {
+      "cacheHit" : 0,
       "index" : 7,
-      "requestToApplyMs" : 4.2429583334069321
+      "requestToApplyMs" : 2305.2896666666811
     },
     {
       "cacheHit" : 1,
       "index" : 8,
-      "requestToApplyMs" : 1.76016666682699
-    },
-    {
-      "cacheHit" : 0,
-      "index" : 9,
-      "requestToApplyMs" : 1762.4543333333804
+      "requestToApplyMs" : 3.895708333402581
     },
     {
       "cacheHit" : 1,
+      "index" : 9,
+      "requestToApplyMs" : 6.0108333333346309
+    },
+    {
+      "cacheHit" : 0,
       "index" : 10,
-      "requestToApplyMs" : 5.7496249999076099
+      "requestToApplyMs" : 2968.7733333332744
     },
     {
       "cacheHit" : 1,
       "index" : 9,
-      "requestToApplyMs" : 2.0587916667409445
+      "requestToApplyMs" : 13.366625000003296
     },
     {
       "cacheHit" : 1,
       "index" : 8,
-      "requestToApplyMs" : 1.1630833334947965
+      "requestToApplyMs" : 7.5149583333313785
     },
     {
       "cacheHit" : 1,
       "index" : 7,
-      "requestToApplyMs" : 2.1859166668036778
+      "requestToApplyMs" : 3.4814583333400151
     },
     {
       "cacheHit" : 1,
       "index" : 6,
-      "requestToApplyMs" : 1.7719999998462299
+      "requestToApplyMs" : 5.0387916666068122
     },
     {
       "cacheHit" : 1,
       "index" : 5,
-      "requestToApplyMs" : 5.3800833334207709
+      "requestToApplyMs" : 2.3323749999235588
     },
     {
       "cacheHit" : 1,
       "index" : 4,
-      "requestToApplyMs" : 2.9596666665838711
+      "requestToApplyMs" : 2.1809166667026147
     },
     {
       "cacheHit" : 0,
       "index" : 3,
-      "requestToApplyMs" : 1839.5040000000336
+      "requestToApplyMs" : 1662.8629166666542
     },
     {
       "cacheHit" : 1,
       "index" : 2,
-      "requestToApplyMs" : 15.109833333326605
+      "requestToApplyMs" : 27.088458333423659
     },
     {
       "cacheHit" : 1,
       "index" : 1,
-      "requestToApplyMs" : 4.5782916665757512
+      "requestToApplyMs" : 25.087458333246104
     },
     {
       "cacheHit" : 0,
       "index" : 0,
-      "requestToApplyMs" : 2081.3654999999471
+      "requestToApplyMs" : 2304.6288333333678
     },
     {
       "cacheHit" : 1,
       "index" : 1,
-      "requestToApplyMs" : 8.3539583333731571
+      "requestToApplyMs" : 33.60833333329083
     },
     {
       "cacheHit" : 1,
       "index" : 2,
-      "requestToApplyMs" : 4.3181666667351237
+      "requestToApplyMs" : 3.7829999999985375
     },
     {
       "cacheHit" : 1,
       "index" : 3,
-      "requestToApplyMs" : 2.6260833335527423
+      "requestToApplyMs" : 1.2917499999502979
     },
     {
       "cacheHit" : 1,
       "index" : 4,
-      "requestToApplyMs" : 4.4954166667139361
+      "requestToApplyMs" : 8.7273333333541814
     },
     {
       "cacheHit" : 1,
       "index" : 5,
-      "requestToApplyMs" : 3.7112916666046658
+      "requestToApplyMs" : 5.169750000050044
     },
     {
       "cacheHit" : 1,
       "index" : 6,
-      "requestToApplyMs" : 2.412041666730147
+      "requestToApplyMs" : 8.0366250000452055
     },
     {
       "cacheHit" : 1,
       "index" : 7,
-      "requestToApplyMs" : 2.4784166666904639
+      "requestToApplyMs" : 4.3265416666145029
     },
     {
       "cacheHit" : 0,
       "index" : 8,
-      "requestToApplyMs" : 2542.3049583332613
+      "requestToApplyMs" : 1097.5433749999866
     },
     {
       "cacheHit" : 1,
       "index" : 9,
-      "requestToApplyMs" : 7.845999999972264
+      "requestToApplyMs" : 13.504249999982676
     },
     {
       "cacheHit" : 1,
       "index" : 10,
-      "requestToApplyMs" : 2.6772083333526098
+      "requestToApplyMs" : 3.9882916667011159
     },
     {
       "cacheHit" : 1,
       "index" : 9,
-      "requestToApplyMs" : 8.8604583331743925
+      "requestToApplyMs" : 5.9763750000456639
     },
     {
       "cacheHit" : 1,
       "index" : 8,
-      "requestToApplyMs" : 8.2142916667180543
+      "requestToApplyMs" : 16.773291666595469
     },
     {
       "cacheHit" : 1,
       "index" : 7,
-      "requestToApplyMs" : 17.179333333160685
+      "requestToApplyMs" : 7.2677500000963846
     },
     {
       "cacheHit" : 1,
       "index" : 6,
-      "requestToApplyMs" : 1.9237083333791816
+      "requestToApplyMs" : 10.50045833335389
     },
     {
       "cacheHit" : 1,
       "index" : 5,
-      "requestToApplyMs" : 8.0487083332627662
+      "requestToApplyMs" : 1.3971666666066085
     },
     {
       "cacheHit" : 1,
       "index" : 4,
-      "requestToApplyMs" : 2.2090833333550108
+      "requestToApplyMs" : 1.204124999958367
     },
     {
       "cacheHit" : 1,
       "index" : 3,
-      "requestToApplyMs" : 2.204375000019354
+      "requestToApplyMs" : 0.98595833333092742
     },
     {
       "cacheHit" : 0,
       "index" : 0,
-      "requestToApplyMs" : 3520.764458333133
+      "requestToApplyMs" : 3676.4637916666061
     }
   ],
-  "osVersion" : "Version 27.0.1 (Build 26A434)",
+  "osVersion" : "Version 26.7.3 (Build 25G342)",
   "physicalMemoryBytes" : 7516192768,
   "pipeline" : {
-    "hits" : 106,
-    "misses" : 59,
+    "hits" : 103,
+    "misses" : 63,
     "residentBitmapBytes" : 1047724032,
     "stages" : [
       {
         "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 5.6985833332419134,
-        "rasterizeIncludingDeferredJPEGMs" : 732.7570416666731,
-        "sourceReadExtractMs" : 24.906708333446659
+        "imageIOCreateMs" : 0.61020833334168856,
+        "rasterizeIncludingDeferredJPEGMs" : 4759.4447083333762,
+        "sourceReadExtractMs" : 239.65883333335114
       },
       {
-        "queueWaitMs" : 0.067666666609511594,
-        "totalDecodeMs" : 765.33649999987574
-      },
-      {
-        "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 5.7549583334548515,
-        "rasterizeIncludingDeferredJPEGMs" : 767.64974999991864,
-        "sourceReadExtractMs" : 25.226791666682402
-      },
-      {
-        "queueWaitMs" : 0.067791666651828564,
-        "totalDecodeMs" : 803.1847499999003
+        "queueWaitMs" : 0.3932083333211267,
+        "totalDecodeMs" : 5005.2109166666696
       },
       {
         "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 0.89683333339962701,
-        "rasterizeIncludingDeferredJPEGMs" : 871.768583333278,
-        "sourceReadExtractMs" : 7.279708333499002
+        "imageIOCreateMs" : 0.9022916666481251,
+        "rasterizeIncludingDeferredJPEGMs" : 4907.8501666666625,
+        "sourceReadExtractMs" : 243.29662499997085
       },
       {
-        "queueWaitMs" : 765.39454166663745,
-        "totalDecodeMs" : 882.26370833331202
-      },
-      {
-        "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 0.83812499997293344,
-        "rasterizeIncludingDeferredJPEGMs" : 573.27866666673799,
-        "sourceReadExtractMs" : 4.0377083332714392
-      },
-      {
-        "queueWaitMs" : 0.15870833340159152,
-        "totalDecodeMs" : 583.92995833332861
+        "queueWaitMs" : 0.46995833326946013,
+        "totalDecodeMs" : 5227.2580833333677
       },
       {
         "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 0.25729166668497783,
-        "rasterizeIncludingDeferredJPEGMs" : 659.89645833337818,
-        "sourceReadExtractMs" : 4.5140416666527017
+        "imageIOCreateMs" : 0.7677499999090287,
+        "rasterizeIncludingDeferredJPEGMs" : 1745.0789166666709,
+        "sourceReadExtractMs" : 87.678999999980078
       },
       {
-        "queueWaitMs" : 580.1901249999446,
-        "totalDecodeMs" : 670.67933333328256
-      },
-      {
-        "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 0.27900000009140058,
-        "rasterizeIncludingDeferredJPEGMs" : 752.2185833331605,
-        "sourceReadExtractMs" : 9.8660000001018489
-      },
-      {
-        "queueWaitMs" : 1243.8358333333781,
-        "totalDecodeMs" : 769.84787500009588
+        "queueWaitMs" : 5005.9593749999749,
+        "totalDecodeMs" : 1836.2237500000447
       },
       {
         "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 0.20220833334860799,
-        "rasterizeIncludingDeferredJPEGMs" : 1128.7652916666957,
-        "sourceReadExtractMs" : 6.7630833334533236
+        "imageIOCreateMs" : 0.32979166667246318,
+        "rasterizeIncludingDeferredJPEGMs" : 697.59937499998159,
+        "sourceReadExtractMs" : 84.546833333320137
       },
       {
-        "queueWaitMs" : 0.11966666670559789,
-        "totalDecodeMs" : 1139.5281249999698
-      },
-      {
-        "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 0.53849999994781683,
-        "rasterizeIncludingDeferredJPEGMs" : 1240.3117083333655,
-        "sourceReadExtractMs" : 4.9939999998969142
-      },
-      {
-        "queueWaitMs" : 1136.6179583333178,
-        "totalDecodeMs" : 1250.7011249999778
+        "queueWaitMs" : 0.2400416667569516,
+        "totalDecodeMs" : 798.18695833330366
       },
       {
         "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 0.34633333325473359,
-        "rasterizeIncludingDeferredJPEGMs" : 739.95199999990291,
-        "sourceReadExtractMs" : 6.909250000035172
+        "imageIOCreateMs" : 0.47462500003803143,
+        "rasterizeIncludingDeferredJPEGMs" : 2264.5868749999636,
+        "sourceReadExtractMs" : 196.42495833340945
       },
       {
-        "queueWaitMs" : 2384.913458333358,
-        "totalDecodeMs" : 747.4294999999529
-      },
-      {
-        "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 0.42558333348097221,
-        "rasterizeIncludingDeferredJPEGMs" : 937.33220833337327,
-        "sourceReadExtractMs" : 9.960208333495757
-      },
-      {
-        "queueWaitMs" : 0.092750000021624146,
-        "totalDecodeMs" : 951.45354166675133
+        "queueWaitMs" : 781.04274999998324,
+        "totalDecodeMs" : 2464.5395833333623
       },
       {
         "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 0.64099999985955947,
-        "rasterizeIncludingDeferredJPEGMs" : 641.34699999999611,
-        "sourceReadExtractMs" : 5.6829166667284881
+        "imageIOCreateMs" : 0.28641666665407683,
+        "rasterizeIncludingDeferredJPEGMs" : 2169.7086666666792,
+        "sourceReadExtractMs" : 111.20566666659215
       },
       {
-        "queueWaitMs" : 948.89479166681667,
-        "totalDecodeMs" : 649.5953333333091
+        "queueWaitMs" : 3270.1999999999316,
+        "totalDecodeMs" : 2288.7458750000178
       },
       {
         "compressedCacheHit" : 0,
-        "imageIOCreateMs" : 0.26029166656371672,
-        "rasterizeIncludingDeferredJPEGMs" : 992.92925000008836,
-        "sourceReadExtractMs" : 3.5378750001200387
+        "imageIOCreateMs" : 0.25279166663949582,
+        "rasterizeIncludingDeferredJPEGMs" : 1442.0674583333266,
+        "sourceReadExtractMs" : 71.054583333307164
       },
       {
-        "queueWaitMs" : 1593.5988333333171,
-        "totalDecodeMs" : 1000.4173749998699
+        "queueWaitMs" : 1975.390291666713,
+        "totalDecodeMs" : 1515.9814999999526
       },
       {
-        "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 1.4036249999662687,
-        "rasterizeIncludingDeferredJPEGMs" : 768.28437500012114,
-        "sourceReadExtractMs" : 0.11745833330678579
+        "compressedCacheHit" : 0,
+        "imageIOCreateMs" : 0.49783333327013679,
+        "rasterizeIncludingDeferredJPEGMs" : 1579.7406666666802,
+        "sourceReadExtractMs" : 73.894916666631616
       },
       {
-        "queueWaitMs" : 0.37329166661947966,
-        "totalDecodeMs" : 771.8594166665298
+        "queueWaitMs" : 3488.3532916666127,
+        "totalDecodeMs" : 1663.2265833334259
       },
       {
-        "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 0.26987499995811959,
-        "rasterizeIncludingDeferredJPEGMs" : 688.5851666668259,
-        "sourceReadExtractMs" : 0.0580416665343364
+        "compressedCacheHit" : 0,
+        "imageIOCreateMs" : 0.27887500004908361,
+        "rasterizeIncludingDeferredJPEGMs" : 1165.9708333334038,
+        "sourceReadExtractMs" : 85.195041666679572
       },
       {
-        "queueWaitMs" : 761.03683333326444,
-        "totalDecodeMs" : 691.11883333334845
+        "queueWaitMs" : 1111.8679999999586,
+        "totalDecodeMs" : 1259.0042500000891
       },
       {
-        "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 0.27300000010654912,
-        "rasterizeIncludingDeferredJPEGMs" : 1108.0943750000642,
-        "sourceReadExtractMs" : 0.063791666661927593
+        "compressedCacheHit" : 0,
+        "imageIOCreateMs" : 1.6073333333679329,
+        "rasterizeIncludingDeferredJPEGMs" : 1102.6588750000883,
+        "sourceReadExtractMs" : 84.477749999905427
       },
       {
-        "queueWaitMs" : 1445.4018333333352,
-        "totalDecodeMs" : 1111.075666666693
+        "queueWaitMs" : 2365.2406249999558,
+        "totalDecodeMs" : 1191.3321666667116
       },
       {
-        "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 1.2241249999078718,
-        "rasterizeIncludingDeferredJPEGMs" : 1020.5928749999202,
-        "sourceReadExtractMs" : 0.23479166679862828
+        "compressedCacheHit" : 0,
+        "imageIOCreateMs" : 0.26383333329249581,
+        "rasterizeIncludingDeferredJPEGMs" : 1268.141749999927,
+        "sourceReadExtractMs" : 101.11625000001823
       },
       {
-        "queueWaitMs" : 0.16249999998763087,
-        "totalDecodeMs" : 1049.8052916668712
+        "queueWaitMs" : 1.4451250000320215,
+        "totalDecodeMs" : 1434.0804583333693
       },
       {
-        "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 1.6405000001213921,
-        "rasterizeIncludingDeferredJPEGMs" : 1044.098666666514,
-        "sourceReadExtractMs" : 0.46070833332123584
+        "compressedCacheHit" : 0,
+        "imageIOCreateMs" : 0.69016666668630933,
+        "rasterizeIncludingDeferredJPEGMs" : 1895.7485833333294,
+        "sourceReadExtractMs" : 90.50400000000991
       },
       {
-        "queueWaitMs" : 0.1262499999938882,
-        "totalDecodeMs" : 1056.4318333333631
-      },
-      {
-        "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 0.93249999986255716,
-        "rasterizeIncludingDeferredJPEGMs" : 789.14266666674848,
-        "sourceReadExtractMs" : 0.23870833342698461
-      },
-      {
-        "queueWaitMs" : 1052.8276249999635,
-        "totalDecodeMs" : 790.54745833332163
+        "queueWaitMs" : 1422.3302916666398,
+        "totalDecodeMs" : 1995.7379166667124
       },
       {
         "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 0.22608333324569685,
-        "rasterizeIncludingDeferredJPEGMs" : 1842.8215416665807,
-        "sourceReadExtractMs" : 0.038666666796416393
+        "imageIOCreateMs" : 0.47754166666891251,
+        "rasterizeIncludingDeferredJPEGMs" : 1652.9977083332597,
+        "sourceReadExtractMs" : 0.13054166663550859
       },
       {
-        "queueWaitMs" : 1838.2583333334424,
-        "totalDecodeMs" : 1843.4952083332519
-      },
-      {
-        "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 1.1030833331915346,
-        "rasterizeIncludingDeferredJPEGMs" : 2200.0514166666107,
-        "sourceReadExtractMs" : 0.067416666752251331
-      },
-      {
-        "queueWaitMs" : 8.3551250002074084,
-        "totalDecodeMs" : 2201.7518333332191
+        "queueWaitMs" : 0.93729166667344543,
+        "totalDecodeMs" : 1656.6390000000411
       },
       {
         "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 0.61487499988288619,
-        "rasterizeIncludingDeferredJPEGMs" : 2338.9517916666591,
-        "sourceReadExtractMs" : 0.13125000009495125
+        "imageIOCreateMs" : 0.29400000005352922,
+        "rasterizeIncludingDeferredJPEGMs" : 1326.9422916666826,
+        "sourceReadExtractMs" : 0.11795833336236683
       },
       {
-        "queueWaitMs" : 1.9202083333311748,
-        "totalDecodeMs" : 2339.917291666552
-      },
-      {
-        "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 1.0084999998980493,
-        "rasterizeIncludingDeferredJPEGMs" : 760.77191666672661,
-        "sourceReadExtractMs" : 0.20583333321155806
-      },
-      {
-        "queueWaitMs" : 2207.0880833332467,
-        "totalDecodeMs" : 762.32604166671081
+        "queueWaitMs" : 1653.3507083332779,
+        "totalDecodeMs" : 1332.1606666667094
       },
       {
         "compressedCacheHit" : 1,
-        "imageIOCreateMs" : 7.5691250001455046,
-        "rasterizeIncludingDeferredJPEGMs" : 551.01141666682452,
-        "sourceReadExtractMs" : 0.14125000006970367
+        "imageIOCreateMs" : 0.43841666672506108,
+        "rasterizeIncludingDeferredJPEGMs" : 1109.2160833334219,
+        "sourceReadExtractMs" : 0.11583333332509937
       },
       {
-        "queueWaitMs" : 2966.286458333343,
-        "totalDecodeMs" : 558.98270833336028
+        "queueWaitMs" : 2969.054708333374,
+        "totalDecodeMs" : 1112.5619166666638
+      },
+      {
+        "compressedCacheHit" : 1,
+        "imageIOCreateMs" : 0.53529166666521633,
+        "rasterizeIncludingDeferredJPEGMs" : 1329.7583333333023,
+        "sourceReadExtractMs" : 0.084583333318732912
+      },
+      {
+        "queueWaitMs" : 0.10308333332886832,
+        "totalDecodeMs" : 1333.2447916666297
+      },
+      {
+        "compressedCacheHit" : 1,
+        "imageIOCreateMs" : 0.6844583333531773,
+        "rasterizeIncludingDeferredJPEGMs" : 1096.8098333333955,
+        "sourceReadExtractMs" : 0.22570833334611962
+      },
+      {
+        "queueWaitMs" : 0.37225000005491893,
+        "totalDecodeMs" : 1098.4558750000133
+      },
+      {
+        "compressedCacheHit" : 1,
+        "imageIOCreateMs" : 0.61058333335495263,
+        "rasterizeIncludingDeferredJPEGMs" : 1124.9260416667539,
+        "sourceReadExtractMs" : 0.075458333299138758
+      },
+      {
+        "queueWaitMs" : 1091.6746666666768,
+        "totalDecodeMs" : 1125.9449583333208
+      },
+      {
+        "compressedCacheHit" : 1,
+        "imageIOCreateMs" : 4.2320000000017899,
+        "rasterizeIncludingDeferredJPEGMs" : 878.93450000001394,
+        "sourceReadExtractMs" : 0.095208333391383348
+      },
+      {
+        "queueWaitMs" : 2227.1404166666571,
+        "totalDecodeMs" : 883.49920833331907
+      },
+      {
+        "compressedCacheHit" : 1,
+        "imageIOCreateMs" : 0.53600000001097214,
+        "rasterizeIncludingDeferredJPEGMs" : 3076.7897916666698,
+        "sourceReadExtractMs" : 0.13449999994463724
+      },
+      {
+        "queueWaitMs" : 0.94279166671640269,
+        "totalDecodeMs" : 3077.9440833332501
+      },
+      {
+        "compressedCacheHit" : 1,
+        "imageIOCreateMs" : 0.21099999992202356,
+        "rasterizeIncludingDeferredJPEGMs" : 2982.1845416666974,
+        "sourceReadExtractMs" : 0.10554166669862752
+      },
+      {
+        "queueWaitMs" : 11.660249999977168,
+        "totalDecodeMs" : 2982.7728333333425
+      },
+      {
+        "compressedCacheHit" : 1,
+        "imageIOCreateMs" : 0.28833333340116951,
+        "rasterizeIncludingDeferredJPEGMs" : 296.28320833342059,
+        "sourceReadExtractMs" : 0.058249999938198016
+      },
+      {
+        "queueWaitMs" : 2992.9847499998914,
+        "totalDecodeMs" : 296.99787500010189
+      },
+      {
+        "compressedCacheHit" : 1,
+        "imageIOCreateMs" : 0.36654166660810006,
+        "rasterizeIncludingDeferredJPEGMs" : 423.33316666667997,
+        "sourceReadExtractMs" : 0.075166666647419333
+      },
+      {
+        "queueWaitMs" : 3288.7613749999218,
+        "totalDecodeMs" : 423.91158333339263
       }
     ]
   },
   "processMemory" : {
-    "peakResidentBytes" : 2506031104,
-    "residentBytes" : 1285603328
+    "peakResidentBytes" : 2571272192,
+    "residentBytes" : 1310998528
   },
   "scenarios" : {
     "back5" : {
       "drawMs" : [
-        0.0052083332775509916,
-        0.033000000030369847,
-        0.029375000167419785,
-        0.095916666623452329,
-        0.042375000020911102
+        0.013958333283881075,
+        0.019124999994346581,
+        0.01016666669784172,
+        0.0069166666207820526,
+        0.0073333333148184465
       ],
       "requests" : [
         {
           "cacheHit" : 1,
           "index" : 9,
-          "requestToApplyMs" : 8.8604583331743925
+          "requestToApplyMs" : 5.9763750000456639
         },
         {
           "cacheHit" : 1,
           "index" : 8,
-          "requestToApplyMs" : 8.2142916667180543
+          "requestToApplyMs" : 16.773291666595469
         },
         {
           "cacheHit" : 1,
           "index" : 7,
-          "requestToApplyMs" : 17.179333333160685
+          "requestToApplyMs" : 7.2677500000963846
         },
         {
           "cacheHit" : 1,
           "index" : 6,
-          "requestToApplyMs" : 1.9237083333791816
+          "requestToApplyMs" : 10.50045833335389
         },
         {
           "cacheHit" : 1,
           "index" : 5,
-          "requestToApplyMs" : 8.0487083332627662
+          "requestToApplyMs" : 1.3971666666066085
         }
       ],
       "requestToDrawMs" : [
-        1.3970833333587507,
-        7.7940833332377224,
-        14.929833333326314,
-        1.6243333332113252,
-        7.4720416666878009
+        4.738500000030399,
+        16.291666666575111,
+        6.8009583334287527,
+        5.6514583334319468,
+        1.0706249998975181
       ],
-      "totalMs" : 76.194166666482488
+      "totalMs" : 77.867208333373128
     },
     "forward10" : {
       "drawMs" : [
         0,
         0,
-        0.053208333383736317,
-        0.0061666667079407489,
-        0.0058749999425344868,
-        0.03583333341339312,
-        0.0054166666814126074,
-        0.012583333500515437,
-        0.041583333313610638,
-        0.0059166666233068099
+        0.10270833331560425,
+        0.0075416666049932246,
+        0.11516666666011588,
+        0.010291666626471851,
+        0.11329166670748236,
+        0.024541666675759188,
+        0.0069583333015543758,
+        0.56162500004575122
       ],
       "requests" : [
         {
           "cacheHit" : 1,
           "index" : 1,
-          "requestToApplyMs" : 7.121541666720077
+          "requestToApplyMs" : 4.4102499999780775
         },
         {
           "cacheHit" : 1,
           "index" : 2,
-          "requestToApplyMs" : 2.38983333338183
+          "requestToApplyMs" : 11.46570833327587
         },
         {
           "cacheHit" : 0,
           "index" : 3,
-          "requestToApplyMs" : 788.11233333340169
+          "requestToApplyMs" : 787.37404166668057
         },
         {
           "cacheHit" : 1,
           "index" : 4,
-          "requestToApplyMs" : 4.1431249999277497
-        },
-        {
-          "cacheHit" : 1,
-          "index" : 5,
-          "requestToApplyMs" : 1.9846249999773136
+          "requestToApplyMs" : 10.363874999939071
         },
         {
           "cacheHit" : 0,
-          "index" : 6,
-          "requestToApplyMs" : 2387.655708333341
+          "index" : 5,
+          "requestToApplyMs" : 2187.0244166666453
         },
         {
           "cacheHit" : 1,
+          "index" : 6,
+          "requestToApplyMs" : 54.271874999926695
+        },
+        {
+          "cacheHit" : 0,
           "index" : 7,
-          "requestToApplyMs" : 4.2429583334069321
+          "requestToApplyMs" : 2305.2896666666811
         },
         {
           "cacheHit" : 1,
           "index" : 8,
-          "requestToApplyMs" : 1.76016666682699
-        },
-        {
-          "cacheHit" : 0,
-          "index" : 9,
-          "requestToApplyMs" : 1762.4543333333804
+          "requestToApplyMs" : 3.895708333402581
         },
         {
           "cacheHit" : 1,
+          "index" : 9,
+          "requestToApplyMs" : 6.0108333333346309
+        },
+        {
+          "cacheHit" : 0,
           "index" : 10,
-          "requestToApplyMs" : 5.7496249999076099
+          "requestToApplyMs" : 2968.7733333332744
         }
       ],
       "requestToDrawMs" : [
         0,
         0,
-        787.08974999995007,
-        3.1782500000190339,
-        1.3119583334173512,
-        2385.2620833333731,
-        3.2009583335366187,
-        1.1476250001578592,
-        1760.8919583333318,
-        4.1367499998159474
+        785.66033333333962,
+        6.7102083332883922,
+        2176.7960833333291,
+        48.065250000036031,
+        2262.7467500000193,
+        2.817666666715013,
+        1.5485000000126092,
+        2941.5064583333788
       ],
-      "totalMs" : 9188.6875833333761
+      "totalMs" : 16860.861125000043
     },
     "forward10Again" : {
       "drawMs" : [
-        0.031916666785036796,
-        0.011083333220085478,
-        0.034624999898369424,
-        0.1055000000178552,
-        0.016583333263042732,
-        0.010916666496996186,
-        0.010291666740158689,
-        0.028541666551973321,
-        0.0064999999267456587,
-        0.0077916668033140013
+        0.0088750000486470526,
+        0.006999999982326699,
+        0.0081249999084320734,
+        0.036208333312970353,
+        0.02745833330664027,
+        0.010125000017069397,
+        0.011499999914121872,
+        0.4468749999659849,
+        0.0096666666422606795,
+        0.007458333357135416
       ],
       "requests" : [
         {
           "cacheHit" : 1,
           "index" : 1,
-          "requestToApplyMs" : 8.3539583333731571
+          "requestToApplyMs" : 33.60833333329083
         },
         {
           "cacheHit" : 1,
           "index" : 2,
-          "requestToApplyMs" : 4.3181666667351237
+          "requestToApplyMs" : 3.7829999999985375
         },
         {
           "cacheHit" : 1,
           "index" : 3,
-          "requestToApplyMs" : 2.6260833335527423
+          "requestToApplyMs" : 1.2917499999502979
         },
         {
           "cacheHit" : 1,
           "index" : 4,
-          "requestToApplyMs" : 4.4954166667139361
+          "requestToApplyMs" : 8.7273333333541814
         },
         {
           "cacheHit" : 1,
           "index" : 5,
-          "requestToApplyMs" : 3.7112916666046658
+          "requestToApplyMs" : 5.169750000050044
         },
         {
           "cacheHit" : 1,
           "index" : 6,
-          "requestToApplyMs" : 2.412041666730147
+          "requestToApplyMs" : 8.0366250000452055
         },
         {
           "cacheHit" : 1,
           "index" : 7,
-          "requestToApplyMs" : 2.4784166666904639
+          "requestToApplyMs" : 4.3265416666145029
         },
         {
           "cacheHit" : 0,
           "index" : 8,
-          "requestToApplyMs" : 2542.3049583332613
+          "requestToApplyMs" : 1097.5433749999866
         },
         {
           "cacheHit" : 1,
           "index" : 9,
-          "requestToApplyMs" : 7.845999999972264
+          "requestToApplyMs" : 13.504249999982676
         },
         {
           "cacheHit" : 1,
           "index" : 10,
-          "requestToApplyMs" : 2.6772083333526098
+          "requestToApplyMs" : 3.9882916667011159
         }
       ],
       "requestToDrawMs" : [
-        7.1373749999565916,
-        3.1205000000227301,
-        2.2091250000357832,
-        3.5958333332928305,
-        3.0935833333387563,
-        2.0834583333453338,
-        1.9314999999551219,
-        2538.8526250001178,
-        5.3544166664778459,
-        1.0920416668795951
+        32.467416666690951,
+        1.8007083333486662,
+        1.0415416666091915,
+        4.5250833333057017,
+        3.6324166666190649,
+        7.2168333333593182,
+        3.3831250000275759,
+        1096.7588749999777,
+        12.644583333326409,
+        3.6059166667428144
       ],
-      "totalMs" : 4489.0430833333994
+      "totalMs" : 3815.7427500000267
     },
     "reverse10" : {
       "drawMs" : [
-        0.0055833334045019001,
-        0.0045000001591688488,
-        0.023541666678283946,
-        0.12291666666897072,
-        0.033875000099214958,
-        0.15108333332136681,
-        0.065083333538495935,
-        0.0077916665759403259,
-        0.022708333290211158,
-        0.12112500007788185
+        0.0071250000246436684,
+        0.013208333371039771,
+        0.0066249999690626282,
+        0.007833333256712649,
+        0.0184166667622776,
+        0.0052083332775509916,
+        0.20187500001611625,
+        0.023499999997511622,
+        0.017333333289570874,
+        0.052125000024716428
       ],
       "requests" : [
         {
           "cacheHit" : 1,
           "index" : 9,
-          "requestToApplyMs" : 2.0587916667409445
+          "requestToApplyMs" : 13.366625000003296
         },
         {
           "cacheHit" : 1,
           "index" : 8,
-          "requestToApplyMs" : 1.1630833334947965
+          "requestToApplyMs" : 7.5149583333313785
         },
         {
           "cacheHit" : 1,
           "index" : 7,
-          "requestToApplyMs" : 2.1859166668036778
+          "requestToApplyMs" : 3.4814583333400151
         },
         {
           "cacheHit" : 1,
           "index" : 6,
-          "requestToApplyMs" : 1.7719999998462299
+          "requestToApplyMs" : 5.0387916666068122
         },
         {
           "cacheHit" : 1,
           "index" : 5,
-          "requestToApplyMs" : 5.3800833334207709
+          "requestToApplyMs" : 2.3323749999235588
         },
         {
           "cacheHit" : 1,
           "index" : 4,
-          "requestToApplyMs" : 2.9596666665838711
+          "requestToApplyMs" : 2.1809166667026147
         },
         {
           "cacheHit" : 0,
           "index" : 3,
-          "requestToApplyMs" : 1839.5040000000336
+          "requestToApplyMs" : 1662.8629166666542
         },
         {
           "cacheHit" : 1,
           "index" : 2,
-          "requestToApplyMs" : 15.109833333326605
+          "requestToApplyMs" : 27.088458333423659
         },
         {
           "cacheHit" : 1,
           "index" : 1,
-          "requestToApplyMs" : 4.5782916665757512
+          "requestToApplyMs" : 25.087458333246104
         },
         {
           "cacheHit" : 0,
           "index" : 0,
-          "requestToApplyMs" : 2081.3654999999471
+          "requestToApplyMs" : 2304.6288333333678
         }
       ],
       "requestToDrawMs" : [
-        1.7649999999775901,
-        0.91925000015180558,
-        1.4211249999789288,
-        1.4116666666268429,
-        3.3832083333891205,
-        2.4013749998630374,
-        1837.7623333333304,
-        14.424708333308445,
-        4.1807499999322317,
-        2073.2446249999157
+        12.480083333230141,
+        7.0594166666069214,
+        3.0595000000630534,
+        3.5308333333432529,
+        1.7731666666804813,
+        1.7345416666785241,
+        1660.811833333355,
+        25.527333333343449,
+        24.582249999980377,
+        2294.214874999966
       ],
-      "totalMs" : 6952.3939166665514
+      "totalMs" : 8090.0600416666748
     }
   }
 }

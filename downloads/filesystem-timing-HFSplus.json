@@ -1,6 +1,6 @@
 [
   {
-    "elapsedMilliseconds" : 11.760374999994383,
+    "elapsedMilliseconds" : 11.596416666634468,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "hfs",
     "physicalDevice" : false,
@@ -9,7 +9,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 21.953958333142509,
+    "elapsedMilliseconds" : 13.949083333272938,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "hfs",
     "physicalDevice" : false,
@@ -18,7 +18,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 84.680083333523726,
+    "elapsedMilliseconds" : 54.895166666597106,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "hfs",
     "physicalDevice" : false,
@@ -27,7 +27,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 792.25725000014791,
+    "elapsedMilliseconds" : 737.79383333339865,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "hfs",
     "physicalDevice" : false,
@@ -36,7 +36,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 869.01304166667614,
+    "elapsedMilliseconds" : 805.87037500004044,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "hfs",
     "physicalDevice" : false,
@@ -45,7 +45,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 1585.2429999999913,
+    "elapsedMilliseconds" : 1408.0278750000161,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "hfs",
     "physicalDevice" : false,
@@ -54,7 +54,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 2489.776458333381,
+    "elapsedMilliseconds" : 1876.8446249999897,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "hfs",
     "physicalDevice" : false,
