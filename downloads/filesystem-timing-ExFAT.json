@@ -1,6 +1,6 @@
 [
   {
-    "elapsedMilliseconds" : 279.00195833336738,
+    "elapsedMilliseconds" : 301.30145833334154,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "exfat",
     "physicalDevice" : false,
@@ -9,7 +9,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 290.7294166666361,
+    "elapsedMilliseconds" : 340.12704166667618,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "exfat",
     "physicalDevice" : false,
@@ -18,7 +18,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 878.14858333331358,
+    "elapsedMilliseconds" : 971.43037500001128,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "exfat",
     "physicalDevice" : false,
@@ -27,7 +27,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 12612.154583333337,
+    "elapsedMilliseconds" : 8435.7168750000255,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "exfat",
     "physicalDevice" : false,
@@ -36,7 +36,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 9901.0048750000133,
+    "elapsedMilliseconds" : 13765.190708333306,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "exfat",
     "physicalDevice" : false,
@@ -45,7 +45,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 29341.196500000024,
+    "elapsedMilliseconds" : 24451.44704166671,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "exfat",
     "physicalDevice" : false,
@@ -54,7 +54,7 @@
     "status" : "renamed"
   },
   {
-    "elapsedMilliseconds" : 32323.805291666646,
+    "elapsedMilliseconds" : 36764.198083333329,
     "fixture" : "small synthetic files, not full-size RAW",
     "format" : "exfat",
     "physicalDevice" : false,
