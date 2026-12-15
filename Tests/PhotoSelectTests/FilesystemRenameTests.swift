@@ -243,8 +243,9 @@ final class FilesystemRenameTests: XCTestCase {
         wait(for: [saved], timeout: 10)
         XCTAssertEqual(try restore(), names)
         let incomplete = expectation(description: "reject partial order")
-        let unreadable = BrowserEntry(url: root.appendingPathComponent(names[0]), isDirectory: false, snapshot: nil)
-        let partial = try entries().filter { $0.url != unreadable.url } + [unreadable]
+        var partial = try entries()
+        let index = try XCTUnwrap(partial.firstIndex { $0.url.lastPathComponent == names[0] })
+        partial[index].snapshot = nil
         customStore.save(Array(names.reversed()), entries: partial, folder: customFolder, lease: lease) { error in
             XCTAssertNotNil(error)
             incomplete.fulfill()
